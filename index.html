@@ -35,6 +35,107 @@
   <script src="assets/main.js?v=39" defer></script>
   <script src="assets/concept-archive.js?v=6" defer></script>
   <title>Mill-Miya — Selected Works</title>
+  <style>
+    .nova-series-label{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line-strong,var(--line));padding-block:16px 8px}
+    .nova-series-identity{display:flex;align-items:center;gap:12px;min-width:0}
+    .nova-mark svg{display:block;width:100%;height:auto}
+    .nova-mark{display:block;width:clamp(116px,14vw,168px);height:auto}
+    .nova-mark-dark{display:none}
+    @media(prefers-color-scheme:dark){
+      :root:not([data-theme-choice="light"]) .nova-mark-light{display:none}
+      :root:not([data-theme-choice="light"]) .nova-mark-dark{display:block}
+    }
+    :root[data-theme-choice="dark"] .nova-mark-light{display:none}
+    :root[data-theme-choice="dark"] .nova-mark-dark{display:block}
+    :root[data-theme-choice="light"] .nova-mark-dark{display:none}
+    :root[data-theme-choice="light"] .nova-mark-light{display:block}
+  </style>
+<style>
+.preview-series-logo {
+  display: grid;
+  place-items: center;
+  min-height: 14rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.preview-series-logo .nova-mark { width: min(75%, 26rem); }
+.preview-series-logo.is-preview-centered .nova-mark {
+  animation: nova-cover-enter 1.2s cubic-bezier(.2, .7, .25, 1) both;
+}
+@keyframes nova-cover-enter {
+  from { opacity: .45; transform: translateY(9px) scale(.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.preview-series-body {
+  flex: 1 1 auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  padding: clamp(16px, 3vw, 48px);
+}
+.preview-series-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.preview-series-heading h2, .preview-series-heading p { margin: 0; }
+.preview-series-heading p { color: var(--muted); font-size: .875rem; }
+.preview-series-body .project-grid { margin: 0; }
+.preview-art {
+  position: relative;
+  isolation: isolate;
+  background: #14232a;
+}
+.preview-art svg { display: block; width: 100%; height: 100%; }
+.preview-art text { font-family: var(--font-mono, monospace); }
+.preview-art button {
+  display: none;
+  position: absolute;
+  inset: auto 12px 12px auto;
+  z-index: 1;
+  padding: 7px 11px;
+  color: #e4eff3;
+  background: #14232a;
+  border: 1px solid #8199a5;
+  font: inherit;
+  font-size: .75rem;
+  cursor: pointer;
+}
+#project-sheet .preview-art button { display: block; }
+.preview-art.is-preview-playing .link-packet { animation: preview-link-transfer 3.2s ease-in-out both; }
+.preview-art.is-preview-playing .index-flow { animation: preview-index-flow 2.6s ease-out both; }
+.preview-art.is-preview-playing .index-result { animation: preview-result 2.6s ease-out both; }
+.preview-art.is-preview-playing .ime-prefix { animation: preview-ime-input 2.4s steps(3, end) both; }
+.preview-art.is-preview-playing .ime-reveal { animation: preview-result 2.4s ease-out both; }
+.preview-art.is-preview-playing .launcher-cursor { animation: preview-launch 2.4s ease-in-out both; }
+.preview-art.is-preview-playing .launcher-target { animation: preview-result 2.4s ease-out both; }
+.preview-art.is-preview-playing .ncc-scan { animation: preview-ncc-scan 2.8s ease-in-out both; }
+.preview-art.is-preview-playing .ncc-result { animation: preview-result 2.8s ease-out both; }
+@keyframes preview-link-transfer {
+  0%, 100% { transform: translateX(0); opacity: 0; }
+  14%, 86% { opacity: 1; }
+  48%, 52% { transform: translateX(240px); }
+}
+@keyframes preview-index-flow {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+@keyframes preview-result { 0%, 57% { opacity: .13; } 100% { opacity: 1; } }
+@keyframes preview-ime-input { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes preview-launch {
+  0% { opacity: 0; transform: translate(110px, 35px); }
+  24% { opacity: 1; }
+  67%, 100% { opacity: 1; transform: translate(0, 0); }
+}
+@keyframes preview-ncc-scan {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 1; }
+  75%, 100% { transform: translateY(127px); opacity: 0; }
+}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -92,11 +193,11 @@
           <button type="button" class="filter" data-filter="engineering" aria-pressed="false">Engineering</button>
           <button type="button" class="filter" data-filter="hardware" aria-pressed="false">Hardware</button>
         </div>
-        <span class="works-count" role="status" aria-atomic="true"><strong id="visible-count">08</strong> <span id="project-count-unit">PROJECTS</span></span>
+        <span class="works-count" role="status" aria-atomic="true"><strong id="visible-count">07</strong> <span id="project-count-unit">PROJECTS</span></span>
       </div>
 
       <div class="project-grid" id="project-grid">
-<div class="project-group-label" id="featured-group-label"><span>01 / FEATURED WORK</span><span data-group-count>02 PROJECTS</span></div>
+        <div class="project-group-label" id="featured-group-label"><span>01 / FEATURED WORK</span><span data-group-count>02 PROJECTS</span></div>
         <article class="project-card featured" data-tags="web astronomy" data-project="01" data-sheet-id="sorava"><div class="project-media"><div class="project-art art-sorava" role="img" aria-label="Soravaの縦長スマホ2台。ホストがM42を選ぶと中央のWi-Fiが点滅し、別方向を向いたゲストの星図が同じ観測方向に同期する概念アニメーション">
   <div class="art-cap"><span>01 / ASTRONOMY</span><span>SOFTWARE</span></div>
   <svg class="sorava-sharing-drawing" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 430" fill="none" aria-hidden="true">
@@ -196,7 +297,7 @@
     <text x="451" y="403" text-anchor="middle" class="sorava-device-label">GUEST</text>
   </svg>
   <div class="art-bottom"><span>SORAVA / SKYSHARE</span><span>FIND · POINT · SHARE</span></div>
-</div><button type="button" class="project-media-hit" data-open-sheet tabindex="-1" aria-haspopup="dialog" aria-controls="project-sheet" aria-label="Sorava / SkyShare の紹介シートを開く"></button></div><div class="project-info"><div class="project-topline"><span class="project-number">PROJECT / 001</span><span class="project-year">WEB APP</span></div><h3><button type="button" class="project-title-button" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet" aria-label="Sorava / SkyShare の詳細を見る">Sorava / SkyShare</button></h3><p>天体の位置計算、観望対象の案内、ホストとゲスト間のリアルタイム共有をまとめた観望会支援アプリ。</p><div class="tag-row"><span>TypeScript</span><span>React</span><span>Astronomy</span></div><div class="project-links"><button type="button" class="sheet-link" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet" aria-label="Sorava / SkyShare の詳細を見る">詳細を見る</button><a href="https://mill-miya.github.io/SkyShare/" target="_blank" rel="noopener noreferrer">公開サイトへ <span aria-hidden="true">↗</span></a></div></div><template class="project-sheet-detail"><section class="sheet-detail-section" aria-label="Project concept"><div class="sheet-detail-heading">01 / CONCEPT</div><p class="sheet-purpose">観望会で、今見ている天体や場所を参加者同士でリアルタイムに共有できるWebアプリ。</p></section><section class="sheet-detail-section" aria-label="Key features"><div class="sheet-detail-heading">02 / KEY FEATURES</div><div class="sheet-feature-list"><div class="sheet-feature"><span class="sheet-feature-index">01</span><div><h3>観測情報の共有</h3><p>見ている天体や場所・方向を共有</p></div></div><div class="sheet-feature"><span class="sheet-feature-index">02</span><div><h3>天体案内</h3><p>月や惑星の位置を計算して表示</p></div></div><div class="sheet-feature"><span class="sheet-feature-index">03</span><div><h3>ホスト・ゲスト連携</h3><p>観望会の案内役と参加者をつなぐ</p></div></div></div></section><section class="sheet-note" aria-label="Development notes"><div class="sheet-detail-heading">DEVELOPMENT NOTES</div><p>開発中。リアルタイム共有には別途サーバーを使用。</p></section></template></article>
+</div><button type="button" class="project-media-hit" data-open-sheet tabindex="-1" aria-haspopup="dialog" aria-controls="project-sheet" aria-label="Sorava / SkyShare の紹介シートを開く"></button></div><div class="project-info"><div class="project-topline"><span class="project-number">PROJECT / 001</span><span class="project-year">WEB APP</span></div><h3><button type="button" class="project-title-button" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet">Sorava / SkyShare</button></h3><p>天体の位置計算、観望対象の案内、ホストとゲスト間のリアルタイム共有をまとめた観望会支援アプリ。</p><div class="tag-row"><span>TypeScript</span><span>React</span><span>Astronomy</span></div><div class="project-links"><button type="button" class="sheet-link" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet">詳細を見る</button><a href="https://mill-miya.github.io/SkyShare/" target="_blank" rel="noopener noreferrer">公開サイトへ ↗</a></div></div><template class="project-sheet-detail"><section class="sheet-detail-section" aria-label="Project concept"><div class="sheet-detail-heading">01 / CONCEPT</div><p class="sheet-purpose">観望会で、今見ている天体や場所を参加者同士でリアルタイムに共有できるWebアプリ。</p></section><section class="sheet-detail-section" aria-label="Key features"><div class="sheet-detail-heading">02 / KEY FEATURES</div><div class="sheet-feature-list"><div class="sheet-feature"><span class="sheet-feature-index">01</span><div><h3>観測情報の共有</h3><p>見ている天体や場所・方向を共有</p></div></div><div class="sheet-feature"><span class="sheet-feature-index">02</span><div><h3>天体案内</h3><p>月や惑星の位置を計算して表示</p></div></div><div class="sheet-feature"><span class="sheet-feature-index">03</span><div><h3>ホスト・ゲスト連携</h3><p>観望会の案内役と参加者をつなぐ</p></div></div></div></section><section class="sheet-note" aria-label="Development notes"><div class="sheet-detail-heading">DEVELOPMENT NOTES</div><p>開発中。リアルタイム共有には別途サーバーを使用。</p></section></template></article>
         <article class="project-card featured" data-tags="web engineering" data-project="02" data-sheet-id="wallpipe-ar"><div class="project-media"><div class="project-art art-wallpipe" role="img" aria-label="2か所の曲がりを持つ固定された仮想金属配管で、4本スポークのバルブハンドルを回すと配管内部の水流が見えるWallPipe ARの概念アニメーション">
             <svg class="pipe-drawing" aria-hidden="true" viewBox="0 0 620 430" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect width="620" height="430" fill="#E4E9E6"/>
@@ -319,25 +420,8 @@
                 <text x="525" y="347">OUTLET</text>
               </g>
             </svg>
-          </div><button type="button" class="project-media-hit" data-open-sheet tabindex="-1" aria-haspopup="dialog" aria-controls="project-sheet" aria-label="WallPipe AR の紹介シートを開く"></button></div><div class="project-info"><div class="project-topline"><span class="project-number">PROJECT / 002</span><span class="project-year">AR EXPERIMENT</span></div><h3><button type="button" class="project-title-button" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet" aria-label="WallPipe AR の詳細を見る">WallPipe AR</button></h3><p>現実空間に仮想配管を配置し、バルブの操作や水流表現を検証するブラウザベースのAR実験。</p><div class="tag-row"><span>JavaScript</span><span>3D / AR</span><span>Interaction</span></div><div class="project-links"><button type="button" class="sheet-link" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet" aria-label="WallPipe AR の詳細を見る">詳細を見る</button><a href="https://mill-miya.github.io/wallpipe-ar/" target="_blank" rel="noopener noreferrer">公開サイトへ <span aria-hidden="true">↗</span></a></div></div><template class="project-sheet-detail"><section class="sheet-detail-section" aria-label="Project concept"><div class="sheet-detail-heading">01 / CONCEPT</div><p class="sheet-purpose">現実空間に仮想配管を重ね、手をかざしてバルブを操作する体験ができるARアプリ。</p></section><section class="sheet-detail-section" aria-label="Key features"><div class="sheet-detail-heading">02 / KEY FEATURES</div><div class="sheet-feature-list"><div class="sheet-feature"><span class="sheet-feature-index">01</span><div><h3>手による操作</h3><p>手をかざす・動かすことでバルブを操作</p></div></div><div class="sheet-feature"><span class="sheet-feature-index">02</span><div><h3>水流の可視化</h3><p>バルブの開度に応じて流れが変化</p></div></div><div class="sheet-feature"><span class="sheet-feature-index">03</span><div><h3>配管生成</h3><p>給水・空調・工場設備の配管を自動生成</p></div></div></div></section><section class="sheet-note" aria-label="Development notes"><div class="sheet-detail-heading">DEVELOPMENT NOTES</div><p>試作・検証中。実際の配管を検出するものではない。</p></section></template></article>
-        <div class="project-group-label" id="archive-group-label"><span>02 / PROJECT ARCHIVE</span><span data-group-count>05 PROJECTS</span></div>
-        <article class="project-card" data-tags="web ai" data-project="03" data-sheet-id="nova"><div class="project-media"><div class="project-art art-nova" role="img" aria-label="N.O.V.A.本体に準じた暗いガラス球、白い小さな核、同心円とアンバー点、CORE・MEMORY・SYSTEMのFull HUD"><svg class="engineering-frame" viewBox="0 0 620 430" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M0 68H620M0 365H620" stroke="#49626E" stroke-opacity=".46"/><g fill="#8BAAB4" font-size="10" font-family="Arial, sans-serif" letter-spacing="1.45" opacity=".9"><text x="33" y="43">03 / SOFTWARE</text><text x="587" y="43" text-anchor="end">N.O.V.A.</text><text x="33" y="395">CORE / MEMORY</text><text x="587" y="395" text-anchor="end">INTERFACE STUDY</text></g></svg>
-<div class="nova-orbits" aria-hidden="true">
-<svg class="nova-signature" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
-<defs><radialGradient id="nova-glass-grad" cx="26%" cy="23%" r="78%"><stop offset="0" stop-color="#819FA3" stop-opacity=".7"/><stop offset=".18" stop-color="#416C78" stop-opacity=".65"/><stop offset=".45" stop-color="#294451"/><stop offset=".72" stop-color="#112833"/><stop offset=".92" stop-color="#213D49"/><stop offset="1" stop-color="#688A96" stop-opacity=".6"/></radialGradient><radialGradient id="nova-nucleus-grad" cx="35%" cy="30%" r="78%"><stop stop-color="#fff"/><stop offset=".55" stop-color="#ECFAFF"/><stop offset="1" stop-color="#8DB8CB"/></radialGradient></defs>
-<circle class="nova-glass-halo" cx="120" cy="120" r="75" fill="none" stroke="#088FC9" stroke-width="7" opacity=".045"/>
-<circle class="nova-glass" cx="120" cy="120" r="59" fill="url(#nova-glass-grad)" stroke="#9FC9D1" stroke-width=".7" stroke-opacity=".47"/>
-<g class="nova-surface-lines" stroke="#9ACBD3" stroke-width=".48" opacity=".13" fill="none"><ellipse cx="120" cy="120" rx="57" ry="19"/><ellipse cx="120" cy="103" rx="53" ry="11"/><ellipse cx="120" cy="137" rx="53" ry="11"/><ellipse cx="120" cy="120" rx="23" ry="57" transform="rotate(-18 120 120)"/><ellipse cx="120" cy="120" rx="43" ry="57" transform="rotate(-18 120 120)"/></g>
-<g class="nova-particles"><circle cx="107" cy="90" r="0.6" fill="#CCEEF5" opacity=".24"/><circle cx="137" cy="96" r="0.5" fill="#CCEEF5" opacity=".24"/><circle cx="98" cy="117" r="0.5" fill="#CCEEF5" opacity=".24"/><circle cx="128" cy="134" r="0.6" fill="#CCEEF5" opacity=".24"/><circle cx="115" cy="154" r="0.5" fill="#CCEEF5" opacity=".24"/><circle cx="98" cy="143" r="0.4" fill="#CCEEF5" opacity=".24"/><circle cx="141" cy="125" r="0.5" fill="#CCEEF5" opacity=".24"/><circle cx="126" cy="87" r="0.5" fill="#CCEEF5" opacity=".24"/><circle cx="114" cy="111" r="0.4" fill="#CCEEF5" opacity=".24"/><circle cx="139" cy="139" r="0.5" fill="#CCEEF5" opacity=".24"/></g>
-<path d="M84 87A59 59 0 0 1 157 82" stroke="#C7E7E9" stroke-opacity=".23" stroke-width="1.2" fill="none"/>
-<circle class="nova-nucleus" cx="120" cy="120" r="4.3" fill="url(#nova-nucleus-grad)" stroke="#E6FAFF" stroke-width=".5"/>
-<g class="nova-rings" fill="none"><circle cx="120" cy="120" r="90" stroke="#83C1D1" stroke-width=".55" opacity=".22"/><circle cx="120" cy="120" r="104" stroke="#83C1D1" stroke-width=".4" opacity=".2"/><circle cx="120" cy="120" r="78" stroke="#9AD4E0" stroke-width=".6" opacity=".25" stroke-dasharray="153 28 115 24 74 96"/><circle cx="120" cy="120" r="95" stroke="#9AD4E0" stroke-width=".65" opacity=".34" stroke-dasharray="156 44 102 36 55 204" transform="rotate(-27 120 120)"/><path d="M161 23A105 105 0 0 1 220 153M66 210A105 105 0 0 1 23 82" stroke="#C1E8EC" stroke-opacity=".43" stroke-width=".8"/><path d="M176 34A103 103 0 0 1 183 39" stroke="#EABD72" stroke-opacity=".75" stroke-width="1.4"/><path class="nova-radial-ticks" d="M226.0 120.0L234.0 120.0 M228.1 134.2L230.1 134.5 M225.3 148.2L227.2 148.7 M220.7 161.7L222.6 162.5 M211.8 173.0L218.7 177.0 M206.5 186.4L208.1 187.6 M197.1 197.1L198.5 198.5 M186.4 206.5L187.6 208.1 M173.0 211.8L177.0 218.7 M161.7 220.7L162.5 222.6 M148.2 225.3L148.7 227.2 M134.2 228.1L134.5 230.1 M120.0 226.0L120.0 234.0 M105.8 228.1L105.5 230.1 M91.8 225.3L91.3 227.2 M78.3 220.7L77.5 222.6 M67.0 211.8L63.0 218.7 M53.6 206.5L52.4 208.1 M42.9 197.1L41.5 198.5 M33.5 186.4L31.9 187.6 M28.2 173.0L21.3 177.0 M19.3 161.7L17.4 162.5 M14.7 148.2L12.8 148.7 M11.9 134.2L9.9 134.5 M14.0 120.0L6.0 120.0 M11.9 105.8L9.9 105.5 M14.7 91.8L12.8 91.3 M19.3 78.3L17.4 77.5 M28.2 67.0L21.3 63.0 M33.5 53.6L31.9 52.4 M42.9 42.9L41.5 41.5 M53.6 33.5L52.4 31.9 M67.0 28.2L63.0 21.3 M78.3 19.3L77.5 17.4 M91.8 14.7L91.3 12.8 M105.8 11.9L105.5 9.9 M120.0 14.0L120.0 6.0 M134.2 11.9L134.5 9.9 M148.2 14.7L148.7 12.8 M161.7 19.3L162.5 17.4 M173.0 28.2L177.0 21.3 M186.4 33.5L187.6 31.9 M197.1 42.9L198.5 41.5 M206.5 53.6L208.1 52.4 M211.8 67.0L218.7 63.0 M220.7 78.3L222.6 77.5 M225.3 91.8L227.2 91.3 M228.1 105.8L230.1 105.5" stroke="#B5DBE2" stroke-width=".55" opacity=".34"/></g>
-</svg><div class="nova-core"></div><div class="nova-dot"></div></div><div class="nova-idle-hint" aria-hidden="true">A quiet presence.</div>
-<div class="nova-hud" aria-hidden="true"><span class="nova-wire nova-wire-core"></span><span class="nova-wire nova-wire-memory"></span><span class="nova-wire nova-wire-system"></span>
-<section class="nova-panel nova-panel-core"><div class="nova-panel-head">CORE</div><strong>COHERENT</strong><dl><div><dt>INTEGRITY</dt><dd>100.00 %</dd></div><div><dt>NEURAL FIELD</dt><dd>STABLE</dd></div></dl><small>N–07 / VISUAL SIMULATION</small></section>
-<section class="nova-panel nova-panel-memory"><div class="nova-panel-head">MEMORY</div><strong>CONTEXT LINK</strong><dl><div><dt>LINK</dt><dd>AVAILABLE</dd></div><div><dt>SYNC</dt><dd>LOCAL</dd></div></dl><small>N–07 / VISUAL SIMULATION</small></section>
-<section class="nova-panel nova-panel-system"><div class="nova-panel-head">SYSTEM</div><strong>QUIETLY PRESENT</strong><dl><div><dt>HOST</dt><dd>N–07</dd></div><div><dt>POWER</dt><dd>NOMINAL</dd></div></dl><small>N–07 / VISUAL SIMULATION</small></section></div>
-<div class="nova-ui-caption"><span>INTELLIGENCE, PRESENT.</span><strong aria-label="N.O.V.A.">N<span class="nova-title-punctuation" aria-hidden="true">.</span>O<span class="nova-title-punctuation" aria-hidden="true">.</span>V<span class="nova-title-punctuation" aria-hidden="true">.</span>A<span class="nova-title-punctuation nova-title-period" aria-hidden="true">.</span></strong></div><div class="nova-state-line">CORE ACTIVE <b>/ N–07</b></div></div><button type="button" class="project-media-hit" data-open-sheet tabindex="-1" aria-haspopup="dialog" aria-controls="project-sheet" aria-label="N.O.V.A. の紹介シートを開く"></button></div><div class="project-info"><div class="project-topline"><span class="project-number">PROJECT / 003</span><span class="project-year">VISUAL STUDY</span></div><h3><button type="button" class="project-title-button" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet" aria-label="N.O.V.A. の詳細を見る">N.O.V.A.</button></h3><p>AIの状態や存在感を、光・動き・HUDで表現するインターフェース実験。</p><div class="tag-row"><span>Canvas</span><span>UI / UX</span><span>Motion</span></div><div class="project-links"><button type="button" class="sheet-link" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet" aria-label="N.O.V.A. の詳細を見る">詳細を見る</button><a href="https://mill-miya.github.io/nova-visual-playground/visual-playground/" target="_blank" rel="noopener noreferrer">公開サイトへ <span aria-hidden="true">↗</span></a></div></div><template class="project-sheet-detail"><section class="sheet-detail-section" aria-label="Project concept"><div class="sheet-detail-heading">01 / CONCEPT</div><p class="sheet-purpose">AIの状態や存在感を光・動き・HUDで表現するインターフェース。University AIと連携して動作する。</p></section><section class="sheet-detail-section" aria-label="Key features"><div class="sheet-detail-heading">02 / KEY FEATURES</div><div class="sheet-feature-list"><div class="sheet-feature"><span class="sheet-feature-index">01</span><div><h3>状態表現</h3><p>思考・発話・待機などの状態を視覚化</p></div></div><div class="sheet-feature"><span class="sheet-feature-index">02</span><div><h3>可変インターフェース</h3><p>コアから詳細HUDへ展開</p></div></div><div class="sheet-feature"><span class="sheet-feature-index">03</span><div><h3>アプリ連携</h3><p>University AIと組み合わせて利用可能</p></div></div></div></section><section class="sheet-note" aria-label="Development notes"><div class="sheet-detail-heading">DEVELOPMENT NOTES</div><p>University AIとの連携を実装済み。視覚表現や操作性を継続改善中。</p></section></template></article>
+          </div><button type="button" class="project-media-hit" data-open-sheet tabindex="-1" aria-haspopup="dialog" aria-controls="project-sheet" aria-label="WallPipe AR の紹介シートを開く"></button></div><div class="project-info"><div class="project-topline"><span class="project-number">PROJECT / 002</span><span class="project-year">AR EXPERIMENT</span></div><h3><button type="button" class="project-title-button" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet">WallPipe AR</button></h3><p>現実空間に仮想配管を配置し、バルブの操作や水流表現を検証するブラウザベースのAR実験。</p><div class="tag-row"><span>JavaScript</span><span>3D / AR</span><span>Interaction</span></div><div class="project-links"><button type="button" class="sheet-link" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet">詳細を見る</button><a href="https://mill-miya.github.io/wallpipe-ar/" target="_blank" rel="noopener noreferrer">公開サイトへ ↗</a></div></div><template class="project-sheet-detail"><section class="sheet-detail-section" aria-label="Project concept"><div class="sheet-detail-heading">01 / CONCEPT</div><p class="sheet-purpose">現実空間に仮想配管を重ね、手をかざしてバルブを操作する体験ができるARアプリ。</p></section><section class="sheet-detail-section" aria-label="Key features"><div class="sheet-detail-heading">02 / KEY FEATURES</div><div class="sheet-feature-list"><div class="sheet-feature"><span class="sheet-feature-index">01</span><div><h3>手による操作</h3><p>手をかざす・動かすことでバルブを操作</p></div></div><div class="sheet-feature"><span class="sheet-feature-index">02</span><div><h3>水流の可視化</h3><p>バルブの開度に応じて流れが変化</p></div></div><div class="sheet-feature"><span class="sheet-feature-index">03</span><div><h3>配管生成</h3><p>給水・空調・工場設備の配管を自動生成</p></div></div></div></section><section class="sheet-note" aria-label="Development notes"><div class="sheet-detail-heading">DEVELOPMENT NOTES</div><p>試作・検証中。実際の配管を検出するものではない。</p></section></template></article>
+        <div class="project-group-label" id="archive-group-label"><span>02 / PROJECT ARCHIVE</span><span data-group-count>10 PROJECTS</span></div>
         <article class="project-card" data-tags="ai engineering" data-project="04" data-sheet-id="university-ai"><div class="project-media"><div class="project-art art-university" role="img" aria-label="University AIのWindows常駐アプリを模したデモ。トレイメニューから今日の予定を開き、未完了課題へ切り替え、課題期限の通知が現れる"><svg class="engineering-frame" viewBox="0 0 620 430" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M0 68H620M0 365H620" stroke="#82949A" stroke-opacity=".46"/><g fill="#55676C" font-size="10" font-family="Arial, sans-serif" letter-spacing="1.45" opacity=".9"><text x="33" y="43">04 / DESKTOP SOFTWARE</text><text x="587" y="43" text-anchor="end">UNIVERSITY AI</text><text x="33" y="395">LOCAL / SQLITE</text><text x="587" y="395" text-anchor="end">SCHEDULE / TASKS</text></g></svg>
 <div class="up-desktop" aria-hidden="true">
   <span class="up-demo-note">INTERFACE STUDY / SAMPLE DATA</span>
@@ -360,74 +444,39 @@
   <div class="up-tray-popup"><div class="up-tray-label"><span class="up-mini-icon">U·</span> University AI</div><div class="up-tray-item up-tray-selected">今日の予定 <span>›</span></div><div class="up-tray-item">課題 <span>›</span></div><div class="up-tray-item">試験</div><div class="up-tray-divider"></div><div class="up-tray-item up-tray-secondary">資料・設定</div></div>
   <div class="up-toast"><span class="up-toast-icon">U·</span><div class="up-toast-copy"><div class="up-toast-head">University AI <span>REMINDER</span></div><strong>課題の期限が近づいています</strong><small>実験レポート · 24時間前</small></div></div>
   <div class="up-taskbar"><span class="up-windows-mark"><i></i><i></i><i></i><i></i></span><span class="up-taskbar-app">U·</span><span class="up-taskbar-spacer"></span><span class="up-tray-chevron">⌃</span><span class="up-tray-glyph">U·</span><span class="up-taskbar-status">LOCAL</span></div>
-</div></div><button type="button" class="project-media-hit" data-open-sheet tabindex="-1" aria-haspopup="dialog" aria-controls="project-sheet" aria-label="University AI の紹介シートを開く"></button></div><div class="project-info"><div class="project-topline"><span class="project-number">PROJECT / 004</span><span class="project-year">DESKTOP APP</span></div><h3><button type="button" class="project-title-button" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet" aria-label="University AI の詳細を見る">University AI</button></h3><p>授業・課題・試験を管理するWindows常駐アプリ。通知、資料取り込み、OCR、ローカルRAGを開発。</p><div class="tag-row"><span>Python</span><span>PySide6</span><span>SQLite</span></div><div class="project-links"><button type="button" class="sheet-link" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet" aria-label="University AI の詳細を見る">詳細を見る</button></div></div><template class="project-sheet-detail"><section class="sheet-detail-section" aria-label="Project concept"><div class="sheet-detail-heading">01 / CONCEPT</div><p class="sheet-purpose">大学の授業・課題・試験を管理するWindows常駐アプリ。N.O.V.A.と連携し、情報管理と視覚的なインターフェースを組み合わせている。</p></section><section class="sheet-detail-section" aria-label="Key features"><div class="sheet-detail-heading">02 / KEY FEATURES</div><div class="sheet-feature-list"><div class="sheet-feature"><span class="sheet-feature-index">01</span><div><h3>予定管理</h3><p>休講・補講・時間変更にも対応</p></div></div><div class="sheet-feature"><span class="sheet-feature-index">02</span><div><h3>通知機能</h3><p>授業開始や課題期限を通知</p></div></div><div class="sheet-feature"><span class="sheet-feature-index">03</span><div><h3>資料活用</h3><p>OCRやローカルAIによる資料検索</p></div></div></div></section><section class="sheet-note" aria-label="Development notes"><div class="sheet-detail-heading">DEVELOPMENT NOTES</div><p>予定・通知機能は完成。N.O.V.A.との連携も実装済み。機能拡張を継続中。</p></section></template></article>
-
-        <article class="project-card" data-tags="web ai engineering" data-project="05" data-sheet-id="web-lens">
-          <div class="project-media">
-            <div class="project-art art-weblens" role="img" aria-label="Webページの文字列を選択すると、Chrome拡張機能Web Lensの解析パネルに数式と数値の解説が表示される概念ビジュアル">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 430" style="display:block;width:100%;height:100%" aria-hidden="true">
-                <rect width="620" height="430" fill="#1B282E"/>
-                <path d="M0 68H620M0 365H620" stroke="#789099" stroke-opacity=".35"/>
-                <g fill="#A9C4C9" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.35">
-                  <text x="33" y="43">05 / BROWSER EXTENSION</text>
-                  <text x="587" y="43" text-anchor="end">WEB LENS</text>
-                  <text x="33" y="395">SELECT / ANALYZE</text>
-                  <text x="587" y="395" text-anchor="end">CONTEXTUAL TOOLS</text>
-                </g>
-                <g transform="translate(68 88)">
-                  <rect width="484" height="254" rx="9" fill="#EFF2EE" stroke="#6E8489" stroke-width="1.5"/>
-                  <path d="M9 0H475A9 9 0 0 1 484 9V34H0V9A9 9 0 0 1 9 0Z" fill="#DCE4E1"/>
-                  <circle cx="16" cy="17" r="3.5" fill="#87999A"/><circle cx="30" cy="17" r="3.5" fill="#87999A"/><circle cx="44" cy="17" r="3.5" fill="#87999A"/>
-                  <rect x="85" y="8" width="279" height="19" rx="4" fill="#F8FAF7" stroke="#BDCBC7"/>
-                  <text x="98" y="21" fill="#728286" font-size="9.5" font-family="Arial,sans-serif">scientific-notes.example / study</text>
-                  <path d="M306 34V254" stroke="#BAC9C7" stroke-width="1.2"/>
-                  <g font-family="Arial,sans-serif" fill="#23343B">
-                    <text x="26" y="64" font-size="13.5" font-weight="bold">Electrical engineering</text>
-                    <text x="26" y="93" font-size="10.5" fill="#62777D">Frequency-domain analysis</text>
-                    <path d="M26 108H272M26 117H254M26 126H265" stroke="#B9C8C8" stroke-width="3.4" stroke-linecap="round"/>
-                    <rect x="24" y="143" width="220" height="27" rx="3" fill="#B9E5F1"/>
-                    <text x="35" y="161" font-family="Consolas,monospace" font-size="14" font-weight="bold">ω = 2πf</text>
-                    <path d="M26 190H276M26 201H235M26 212H265M26 223H210" stroke="#BDC9C6" stroke-width="3.5" stroke-linecap="round"/>
-                  </g>
-                  <g font-family="Arial,sans-serif">
-                    <rect x="306" y="34" width="178" height="220" fill="#F7F9F7"/>
-                    <text x="323" y="59" font-size="12.5" font-weight="bold" letter-spacing=".9" fill="#20333A">WEB LENS</text>
-                    <circle cx="460" cy="55" r="4" fill="#088FC9"/>
-                    <path d="M323 70H466" stroke="#C8D4D1"/>
-                    <text x="323" y="92" font-size="9" letter-spacing=".8" fill="#6E8285">SELECTED EXPRESSION</text>
-                    <text x="323" y="114" font-family="Consolas,monospace" font-size="15" fill="#162F3D">ω = 2πf</text>
-                    <rect x="323" y="129" width="143" height="25" rx="2" fill="#DDECF0"/>
-                    <text x="332" y="145.5" font-size="10" font-weight="bold" fill="#265467">MATHEMATICS</text>
-                    <text x="323" y="175" font-size="10" fill="#2B4148">Angular frequency</text>
-                    <text x="323" y="192" font-size="9.3" fill="#718186">ω : rad/s</text>
-                    <text x="323" y="207" font-size="9.3" fill="#718186">f : Hz</text>
-                    <path d="M323 221H466" stroke="#CBD6D2"/>
-                    <text x="323" y="240" font-size="9" letter-spacing=".75" fill="#577681">INSPECT · CONVERT</text>
-                  </g>
-                </g>
-              </svg>
-            </div>
-            <button type="button" class="project-media-hit" data-open-sheet tabindex="-1" aria-haspopup="dialog" aria-controls="project-sheet" aria-label="Web Lens の紹介シートを開く"></button>
-          </div>
-          <div class="project-info">
-            <div class="project-topline"><span class="project-number">PROJECT / 005</span><span class="project-year">CHROME EXTENSION</span></div>
-            <h3><button type="button" class="project-title-button" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet" aria-label="Web Lens の詳細を見る">Web Lens</button></h3>
-            <p>Web上の文字列・数値・数式を、用途別のレンズで解析・変換するChrome拡張機能。現在開発・実機検証中。</p>
-            <div class="tag-row"><span>JavaScript</span><span>Chrome Extension</span><span>Analysis</span></div>
-            <div class="project-links"><button type="button" class="sheet-link" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet" aria-label="Web Lens の詳細を見る">詳細を見る</button></div>
-          </div>
-          <template class="project-sheet-detail">
-            <section class="sheet-detail-section" aria-label="Project concept"><div class="sheet-detail-heading">01 / CONCEPT</div><p class="sheet-purpose">Webページで出会った文字列・専門用語・数値・数式を、その場で調べるためのChrome拡張機能。</p></section>
-            <section class="sheet-detail-section" aria-label="Key features"><div class="sheet-detail-heading">02 / KEY FEATURES</div><div class="sheet-feature-list">
-              <div class="sheet-feature"><span class="sheet-feature-index">01</span><div><h3>選択範囲の解析</h3><p>選択した内容に応じて、専門分野別のレンズで情報を整理</p></div></div>
-              <div class="sheet-feature"><span class="sheet-feature-index">02</span><div><h3>統合解析と形式変換</h3><p>複数の解析結果をまとめ、対応する形式間の変換を補助</p></div></div>
-              <div class="sheet-feature"><span class="sheet-feature-index">03</span><div><h3>質問への橋渡し</h3><p>解析内容をもとにChatGPTへ質問するための入力支援を検証中</p></div></div>
-            </div></section>
-            <section class="sheet-note" aria-label="Development notes"><div class="sheet-detail-heading">DEVELOPMENT NOTES</div><p>開発・実機検証中。利用者の明示的な操作を前提とし、外部サービスへの自動送信は行わない設計。</p></section>
-          </template>
-        </article>
-        <article class="project-card" id="lock-preview-a" data-tags="web" data-project="06"><div class="project-media project-media--locked" aria-label="紹介プレビュー非公開"><div class="project-art art-assignment" role="img" aria-label="課題チェックリストをモチーフにしたAssignment Checkerのイメージビジュアル"><div class="art-cap"><span>06 / PRODUCTIVITY</span><span>WEB PWA</span></div><div class="check-panel" aria-hidden="true"><div class="check-top">課題一覧 <span>WEEK 46</span></div><div class="check-item"><span class="check-box checked">✓</span>電気電子工学実験<span class="check-label">DONE</span></div><div class="check-item"><span class="check-box"></span>数値解析法<span class="check-label muted">TODO</span></div><div class="check-item"><span class="check-box checked">✓</span>情報セキュリティ<span class="check-label">DONE</span></div></div><div class="art-bottom"><span>ASSIGNMENT CHECKER</span><span>OFFLINE PWA</span></div></div><div class="project-lock-veil" aria-hidden="true"><div class="project-lock-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>PRIVATE PROJECT</span></div></div></div><div class="project-info"><div class="project-topline"><span class="project-number">PROJECT / 006</span><span class="project-year">PWA</span></div><h3>Assignment Checker</h3><p>授業ごとの課題を「未・済」で素早く確認。端末内に記録を保存する軽量PWA。</p><div class="tag-row"><span>HTML / CSS</span><span>JavaScript</span><span>PWA</span></div><div class="project-links"><span class="project-locked-note">PRIVATE PREVIEW</span></div></div></article>
-        <article class="project-card" id="lock-preview-b" data-tags="web" data-project="07"><div class="project-media project-media--locked" aria-label="紹介プレビュー非公開"><div class="project-art art-messe" role="img" aria-label="イベント出展企業一覧をモチーフにした諏訪圏工業メッセ見学記録のイメージビジュアル"><div class="art-cap"><span>07 / FIELD TOOL</span><span>EXHIBITION</span></div><div class="messe-panel" aria-hidden="true"><div class="messe-top">EXHIBITOR INDEX <span>2026</span></div><div class="messe-cols"><div class="messe-list"><div><i>01</i>SEARCH</div><div><i>02</i>PLAN</div><div><i>03</i>RECORD</div></div><div class="messe-map"><span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span><span>D1</span><span>D2</span><span>E1</span></div></div></div><div class="art-bottom"><span>EVENT / FIELD NOTES</span><span>INDEPENDENT APP</span></div></div><div class="project-lock-veil" aria-hidden="true"><div class="project-lock-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>PRIVATE PROJECT</span></div></div></div><div class="project-info"><div class="project-topline"><span class="project-number">PROJECT / 007</span><span class="project-year">FIELD WEB APP</span></div><h3>Suwa Messe 2026</h3><p>出展企業検索、訪問記録、ブース案内をひとつにした、展示会向けの個人制作ツール。</p><div class="tag-row"><span>JavaScript</span><span>Local Storage</span><span>UX</span></div><div class="project-links"><span class="project-locked-note">PRIVATE PREVIEW</span></div></div></article>
+</div></div><button type="button" class="project-media-hit" data-open-sheet tabindex="-1" aria-haspopup="dialog" aria-controls="project-sheet" aria-label="University AI の紹介シートを開く"></button></div><div class="project-info"><div class="project-topline"><span class="project-number">PROJECT / 004</span><span class="project-year">DESKTOP APP</span></div><h3><button type="button" class="project-title-button" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet">University AI</button></h3><p>授業・課題・試験を管理するWindows常駐アプリ。通知、資料取り込み、OCR、ローカルRAGを開発。</p><div class="tag-row"><span>Python</span><span>PySide6</span><span>SQLite</span></div><div class="project-links"><button type="button" class="sheet-link" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet">詳細を見る</button></div></div><template class="project-sheet-detail"><section class="sheet-detail-section" aria-label="Project concept"><div class="sheet-detail-heading">01 / CONCEPT</div><p class="sheet-purpose">大学の授業・課題・試験を管理するWindows常駐アプリ。N.O.V.A.と連携し、情報管理と視覚的なインターフェースを組み合わせている。</p></section><section class="sheet-detail-section" aria-label="Key features"><div class="sheet-detail-heading">02 / KEY FEATURES</div><div class="sheet-feature-list"><div class="sheet-feature"><span class="sheet-feature-index">01</span><div><h3>予定管理</h3><p>休講・補講・時間変更にも対応</p></div></div><div class="sheet-feature"><span class="sheet-feature-index">02</span><div><h3>通知機能</h3><p>授業開始や課題期限を通知</p></div></div><div class="sheet-feature"><span class="sheet-feature-index">03</span><div><h3>資料活用</h3><p>OCRやローカルAIによる資料検索</p></div></div></div></section><section class="sheet-note" aria-label="Development notes"><div class="sheet-detail-heading">DEVELOPMENT NOTES</div><p>予定・通知機能は完成。N.O.V.A.との連携も実装済み。機能拡張を継続中。</p></section></template></article>
+        <article class="project-card" data-tags="web" data-project="06" id="lock-preview-a"><div class="project-media project-media--locked" aria-label="紹介プレビュー非公開"><div class="project-art art-assignment" role="img" aria-label="課題チェックリストをモチーフにしたAssignment Checkerのイメージビジュアル"><div class="art-cap"><span>06 / PRODUCTIVITY</span><span>WEB PWA</span></div><div class="check-panel" aria-hidden="true"><div class="check-top">課題一覧 <span>WEEK 46</span></div><div class="check-item"><span class="check-box checked">✓</span>電気電子工学実験<span class="check-label">DONE</span></div><div class="check-item"><span class="check-box"></span>数値解析法<span class="check-label muted">TODO</span></div><div class="check-item"><span class="check-box checked">✓</span>情報セキュリティ<span class="check-label">DONE</span></div></div><div class="art-bottom"><span>ASSIGNMENT CHECKER</span><span>OFFLINE PWA</span></div></div><div class="project-lock-veil" aria-hidden="true"><div class="project-lock-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>PRIVATE PROJECT</span></div></div></div><div class="project-info"><div class="project-topline"><span class="project-number">PROJECT / 006</span><span class="project-year">PWA</span></div><h3>Assignment Checker</h3><p>授業ごとの課題を「未・済」で素早く確認。端末内に記録を保存する軽量PWA。</p><div class="tag-row"><span>HTML / CSS</span><span>JavaScript</span><span>PWA</span></div><div class="project-links"><span class="project-locked-note">PRIVATE PREVIEW</span></div></div></article>
+        <article class="project-card" data-tags="web" data-project="07" id="lock-preview-b"><div class="project-media project-media--locked" aria-label="紹介プレビュー非公開"><div class="project-art art-messe" role="img" aria-label="イベント出展企業一覧をモチーフにした諏訪圏工業メッセ見学記録のイメージビジュアル"><div class="art-cap"><span>07 / FIELD TOOL</span><span>EXHIBITION</span></div><div class="messe-panel" aria-hidden="true"><div class="messe-top">EXHIBITOR INDEX <span>2026</span></div><div class="messe-cols"><div class="messe-list"><div><i>01</i>SEARCH</div><div><i>02</i>PLAN</div><div><i>03</i>RECORD</div></div><div class="messe-map"><span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span><span>D1</span><span>D2</span><span>E1</span></div></div></div><div class="art-bottom"><span>EVENT / FIELD NOTES</span><span>INDEPENDENT APP</span></div></div><div class="project-lock-veil" aria-hidden="true"><div class="project-lock-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>PRIVATE PROJECT</span></div></div></div><div class="project-info"><div class="project-topline"><span class="project-number">PROJECT / 007</span><span class="project-year">FIELD WEB APP</span></div><h3>Suwa Messe 2026</h3><p>出展企業検索、訪問記録、ブース案内をひとつにした、展示会向けの個人制作ツール。</p><div class="tag-row"><span>JavaScript</span><span>Local Storage</span><span>UX</span></div><div class="project-links"><span class="project-locked-note">PRIVATE PREVIEW</span></div></div></article>
+        
+        <article class="project-card preview-series-entry" data-project="14" data-tags="web ai"><div class="project-media"><div class="project-art preview-series-logo"><span class="nova-mark nova-mark-light" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-13 10 205.25 84">
+  <g stroke="#171717" stroke-width="1.3" stroke-linejoin="miter" fill="none">
+    <path d="M5 74V30L35 74V30"/>
+    <circle cx="42.25" cy="72.25" r="1.75" fill="#171717" stroke="none"/>
+    <circle cx="64" cy="52" r="22" stroke="#70CFFF"/>
+    <circle cx="86.25" cy="72.25" r="1.75" fill="#F29D50" stroke="none"/>
+    <path d="M93 30.007071L110.5 72.539071L128 30.007071"/>
+    <circle cx="130.25" cy="72.25" r="1.75" fill="#171717" stroke="none"/>
+    <path d="M134.75 74L152.25 31.468L169.75 74"/>
+    <circle cx="174.25" cy="72.25" r="1.75" fill="#171717" stroke="none"/>
+  </g>
+</svg></span><span class="nova-mark nova-mark-dark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-13 10 205.25 84">
+  <g stroke="#F5F5F5" stroke-width="1.3" stroke-linejoin="miter" fill="none">
+    <path d="M5 74V30L35 74V30"/>
+    <circle cx="42.25" cy="72.25" r="1.75" fill="#F5F5F5" stroke="none"/>
+    <circle cx="64" cy="52" r="22" stroke="#70CFFF"/>
+    <circle cx="86.25" cy="72.25" r="1.75" fill="#F29D50" stroke="none"/>
+    <path d="M93 30.007071L110.5 72.539071L128 30.007071"/>
+    <circle cx="130.25" cy="72.25" r="1.75" fill="#F5F5F5" stroke="none"/>
+    <path d="M134.75 74L152.25 31.468L169.75 74"/>
+    <circle cx="174.25" cy="72.25" r="1.75" fill="#F5F5F5" stroke="none"/>
+  </g>
+</svg></span></div><button type="button" class="project-media-hit" data-open-nova aria-haspopup="dialog" aria-controls="nova-series-sheet" tabindex="-1" aria-label="N.O.V.A. SERIESの紹介シートを開く"></button></div><div class="project-info"><h3><button type="button" class="project-title-button" data-open-nova aria-haspopup="dialog" aria-controls="nova-series-sheet">N.O.V.A. SERIES</button></h3><p>N.O.V.A.本体と派生作品の一覧。</p><div class="project-links"><button type="button" class="sheet-link" data-open-nova aria-haspopup="dialog" aria-controls="nova-series-sheet">シリーズを見る</button></div></div></article>
+        
+        
+        
+        
+        
+        
         <div class="concept-archive-entry" id="concept-archive-entry">
           <div class="concept-entry-copy">
             <span class="concept-entry-mark" aria-hidden="true">↳</span>
@@ -548,7 +597,7 @@
     <text x="535" y="330">TARGET</text>
   </g>
 </svg>
-</div><button type="button" class="project-media-hit" data-open-sheet tabindex="-1" aria-haspopup="dialog" aria-controls="project-sheet" aria-label="DIY Automatic Equatorial Mount の紹介シートを開く"></button></div><div class="project-info"><div class="project-topline"><span class="project-number">PROJECT / 008</span><span class="project-year">HARDWARE / ASTRONOMY</span></div><h3><button type="button" class="project-title-button" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet" aria-label="DIY Automatic Equatorial Mount の詳細を見る">DIY Automatic Equatorial Mount</button></h3><p>既存の赤道儀にESP32・ステッピングモーター・ベルト駆動を組み合わせ、SkySafari 7 Proとの連携を検証する自作赤道儀。</p><div class="tag-row"><span>ESP32</span><span>NEMA17 ×2</span><span>A4988 ×2</span><span>SkySafari 7 Pro</span></div><div class="project-links"><button type="button" class="sheet-link" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet" aria-label="DIY Automatic Equatorial Mount の詳細を見る">詳細を見る</button></div></div><template class="project-sheet-detail"><section class="sheet-detail-section" aria-label="Project concept"><div class="sheet-detail-heading">01 / CONCEPT</div><p class="sheet-purpose">既存の赤道儀に二軸の電動駆動機構を後付けし、スマートフォンからの操作と天体追尾を目指す自作プロジェクト。</p></section><section class="sheet-detail-section" aria-label="Key features"><div class="sheet-detail-heading">02 / KEY FEATURES</div><div class="sheet-feature-list"><div class="sheet-feature"><span class="sheet-feature-index">01</span><div><h3>赤経・赤緯の二軸電動化</h3><p>NEMA17ステッピングモーター2基をESP32とA4988ドライバ2基で制御</p></div></div><div class="sheet-feature"><span class="sheet-feature-index">02</span><div><h3>ベルト・プーリー駆動</h3><p>20Tと100Tのプーリー、GT2ベルトで減速比5:1を構成</p></div></div><div class="sheet-feature"><span class="sheet-feature-index">03</span><div><h3>SkySafari 7 Proとの連携</h3><p>LX200互換通信を介したスマートフォンからの操作を検証</p></div></div></div></section><section class="sheet-note" aria-label="Development notes"><div class="sheet-detail-heading">DEVELOPMENT NOTES</div><p>12V電源はUSB PDトリガーから供給する構成。GoToや追尾の動作精度は検証・調整中。</p></section></template></article>
+</div><button type="button" class="project-media-hit" data-open-sheet tabindex="-1" aria-haspopup="dialog" aria-controls="project-sheet" aria-label="DIY Automatic Equatorial Mount の紹介シートを開く"></button></div><div class="project-info"><div class="project-topline"><span class="project-number">PROJECT / 008</span><span class="project-year">HARDWARE / ASTRONOMY</span></div><h3><button type="button" class="project-title-button" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet">DIY Automatic Equatorial Mount</button></h3><p>既存の赤道儀にESP32・ステッピングモーター・ベルト駆動を組み合わせ、SkySafari 7 Proとの連携を検証する自作赤道儀。</p><div class="tag-row"><span>ESP32</span><span>NEMA17 ×2</span><span>A4988 ×2</span><span>SkySafari 7 Pro</span></div><div class="project-links"><button type="button" class="sheet-link" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet">詳細を見る</button></div></div><template class="project-sheet-detail"><section class="sheet-detail-section" aria-label="Project concept"><div class="sheet-detail-heading">01 / CONCEPT</div><p class="sheet-purpose">既存の赤道儀に二軸の電動駆動機構を後付けし、スマートフォンからの操作と天体追尾を目指す自作プロジェクト。</p></section><section class="sheet-detail-section" aria-label="Key features"><div class="sheet-detail-heading">02 / KEY FEATURES</div><div class="sheet-feature-list"><div class="sheet-feature"><span class="sheet-feature-index">01</span><div><h3>赤経・赤緯の二軸電動化</h3><p>NEMA17ステッピングモーター2基をESP32とA4988ドライバ2基で制御</p></div></div><div class="sheet-feature"><span class="sheet-feature-index">02</span><div><h3>ベルト・プーリー駆動</h3><p>20Tと100Tのプーリー、GT2ベルトで減速比5:1を構成</p></div></div><div class="sheet-feature"><span class="sheet-feature-index">03</span><div><h3>SkySafari 7 Proとの連携</h3><p>LX200互換通信を介したスマートフォンからの操作を検証</p></div></div></div></section><section class="sheet-note" aria-label="Development notes"><div class="sheet-detail-heading">DEVELOPMENT NOTES</div><p>12V電源はUSB PDトリガーから供給する構成。GoToや追尾の動作精度は検証・調整中。</p></section></template></article>
       </div>
       
       <div class="works-end"><a href="https://github.com/Mill-Miya?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories <span aria-hidden="true">↗</span></a></div>
@@ -722,5 +771,366 @@
     <div id="concept-lightbox-art"></div>
   </dialog>
 
+  <script>
+    (() => {
+      const archive = document.getElementById('archive-group-label');
+      if (!archive) return;
+      const archiveCount = archive.querySelector('[data-group-count]');
+      const nova = document.getElementById('nova-series-label');
+      const novaCount = nova?.querySelector('[data-nova-count]');
+      const cards = [...document.querySelectorAll('#project-grid > .project-card:not(.featured):not(.is-physical):not(.is-locked)')];
+      const format = n => String(n).padStart(2, '0') + (n === 1 ? ' PROJECT' : ' PROJECTS');
+      const sync = () => {
+        const visible = cards.filter(card => !card.hidden);
+        archiveCount.textContent = format(visible.length);
+        if (nova) {
+          const count = visible.filter(card => card.dataset.series === 'nova').length;
+          nova.hidden = count === 0;
+          novaCount.textContent = format(count);
+        }
+      };
+      const observer = new MutationObserver(sync);
+      cards.forEach(card => observer.observe(card, { attributes: true, attributeFilter: ['hidden'] }));
+      // main.js may update the archive count without changing any archive cards.
+      // Reconcile after its synchronous filter handler, including on reload.
+      document.addEventListener('DOMContentLoaded', sync, { once: true });
+      document.querySelector('.filters')?.addEventListener('click', sync);
+    })();
+  </script>
+<dialog id="nova-series-sheet" class="project-sheet preview-series-sheet" aria-labelledby="nova-sheet-title"><div class="sheet-shell"><div class="sheet-header"><span>N.O.V.A. SERIES</span><button type="button" class="sheet-close" data-close-nova aria-label="N.O.V.A. SERIESを閉じる">CLOSE <span aria-hidden="true">×</span></button></div><div class="preview-series-body"><div class="preview-series-heading"><h2 id="nova-sheet-title" aria-label="N.O.V.A. SERIES"><span class="nova-mark nova-mark-light" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-13 10 205.25 84">
+  <g stroke="#171717" stroke-width="1.3" stroke-linejoin="miter" fill="none">
+    <path d="M5 74V30L35 74V30"/>
+    <circle cx="42.25" cy="72.25" r="1.75" fill="#171717" stroke="none"/>
+    <circle cx="64" cy="52" r="22" stroke="#70CFFF"/>
+    <circle cx="86.25" cy="72.25" r="1.75" fill="#F29D50" stroke="none"/>
+    <path d="M93 30.007071L110.5 72.539071L128 30.007071"/>
+    <circle cx="130.25" cy="72.25" r="1.75" fill="#171717" stroke="none"/>
+    <path d="M134.75 74L152.25 31.468L169.75 74"/>
+    <circle cx="174.25" cy="72.25" r="1.75" fill="#171717" stroke="none"/>
+  </g>
+</svg></span><span class="nova-mark nova-mark-dark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-13 10 205.25 84">
+  <g stroke="#F5F5F5" stroke-width="1.3" stroke-linejoin="miter" fill="none">
+    <path d="M5 74V30L35 74V30"/>
+    <circle cx="42.25" cy="72.25" r="1.75" fill="#F5F5F5" stroke="none"/>
+    <circle cx="64" cy="52" r="22" stroke="#70CFFF"/>
+    <circle cx="86.25" cy="72.25" r="1.75" fill="#F29D50" stroke="none"/>
+    <path d="M93 30.007071L110.5 72.539071L128 30.007071"/>
+    <circle cx="130.25" cy="72.25" r="1.75" fill="#F5F5F5" stroke="none"/>
+    <path d="M134.75 74L152.25 31.468L169.75 74"/>
+    <circle cx="174.25" cy="72.25" r="1.75" fill="#F5F5F5" stroke="none"/>
+  </g>
+</svg></span></h2><p>07 PROJECTS</p></div><div class="project-grid"><article hidden data-series="nova" class="project-card" data-tags="web ai" data-project="03" data-sheet-id="nova"><div class="project-media"><div class="project-art art-nova" role="img" aria-label="N.O.V.A.本体に準じた暗いガラス球、白い小さな核、同心円とアンバー点、CORE・MEMORY・SYSTEMのFull HUD"><svg class="engineering-frame" viewBox="0 0 620 430" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M0 68H620M0 365H620" stroke="#49626E" stroke-opacity=".46"/><g fill="#8BAAB4" font-size="10" font-family="Arial, sans-serif" letter-spacing="1.45" opacity=".9"><text x="33" y="43">03 / SOFTWARE</text><text x="587" y="43" text-anchor="end">N.O.V.A.</text><text x="33" y="395">CORE / MEMORY</text><text x="587" y="395" text-anchor="end">INTERFACE STUDY</text></g></svg>
+<div class="nova-orbits" aria-hidden="true">
+<svg class="nova-signature" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="nova-glass-grad" cx="26%" cy="23%" r="78%"><stop offset="0" stop-color="#819FA3" stop-opacity=".7"/><stop offset=".18" stop-color="#416C78" stop-opacity=".65"/><stop offset=".45" stop-color="#294451"/><stop offset=".72" stop-color="#112833"/><stop offset=".92" stop-color="#213D49"/><stop offset="1" stop-color="#688A96" stop-opacity=".6"/></radialGradient><radialGradient id="nova-nucleus-grad" cx="35%" cy="30%" r="78%"><stop stop-color="#fff"/><stop offset=".55" stop-color="#ECFAFF"/><stop offset="1" stop-color="#8DB8CB"/></radialGradient></defs>
+<circle class="nova-glass-halo" cx="120" cy="120" r="75" fill="none" stroke="#088FC9" stroke-width="7" opacity=".045"/>
+<circle class="nova-glass" cx="120" cy="120" r="59" fill="url(#nova-glass-grad)" stroke="#9FC9D1" stroke-width=".7" stroke-opacity=".47"/>
+<g class="nova-surface-lines" stroke="#9ACBD3" stroke-width=".48" opacity=".13" fill="none"><ellipse cx="120" cy="120" rx="57" ry="19"/><ellipse cx="120" cy="103" rx="53" ry="11"/><ellipse cx="120" cy="137" rx="53" ry="11"/><ellipse cx="120" cy="120" rx="23" ry="57" transform="rotate(-18 120 120)"/><ellipse cx="120" cy="120" rx="43" ry="57" transform="rotate(-18 120 120)"/></g>
+<g class="nova-particles"><circle cx="107" cy="90" r="0.6" fill="#CCEEF5" opacity=".24"/><circle cx="137" cy="96" r="0.5" fill="#CCEEF5" opacity=".24"/><circle cx="98" cy="117" r="0.5" fill="#CCEEF5" opacity=".24"/><circle cx="128" cy="134" r="0.6" fill="#CCEEF5" opacity=".24"/><circle cx="115" cy="154" r="0.5" fill="#CCEEF5" opacity=".24"/><circle cx="98" cy="143" r="0.4" fill="#CCEEF5" opacity=".24"/><circle cx="141" cy="125" r="0.5" fill="#CCEEF5" opacity=".24"/><circle cx="126" cy="87" r="0.5" fill="#CCEEF5" opacity=".24"/><circle cx="114" cy="111" r="0.4" fill="#CCEEF5" opacity=".24"/><circle cx="139" cy="139" r="0.5" fill="#CCEEF5" opacity=".24"/></g>
+<path d="M84 87A59 59 0 0 1 157 82" stroke="#C7E7E9" stroke-opacity=".23" stroke-width="1.2" fill="none"/>
+<circle class="nova-nucleus" cx="120" cy="120" r="4.3" fill="url(#nova-nucleus-grad)" stroke="#E6FAFF" stroke-width=".5"/>
+<g class="nova-rings" fill="none"><circle cx="120" cy="120" r="90" stroke="#83C1D1" stroke-width=".55" opacity=".22"/><circle cx="120" cy="120" r="104" stroke="#83C1D1" stroke-width=".4" opacity=".2"/><circle cx="120" cy="120" r="78" stroke="#9AD4E0" stroke-width=".6" opacity=".25" stroke-dasharray="153 28 115 24 74 96"/><circle cx="120" cy="120" r="95" stroke="#9AD4E0" stroke-width=".65" opacity=".34" stroke-dasharray="156 44 102 36 55 204" transform="rotate(-27 120 120)"/><path d="M161 23A105 105 0 0 1 220 153M66 210A105 105 0 0 1 23 82" stroke="#C1E8EC" stroke-opacity=".43" stroke-width=".8"/><path d="M176 34A103 103 0 0 1 183 39" stroke="#EABD72" stroke-opacity=".75" stroke-width="1.4"/><path class="nova-radial-ticks" d="M226.0 120.0L234.0 120.0 M228.1 134.2L230.1 134.5 M225.3 148.2L227.2 148.7 M220.7 161.7L222.6 162.5 M211.8 173.0L218.7 177.0 M206.5 186.4L208.1 187.6 M197.1 197.1L198.5 198.5 M186.4 206.5L187.6 208.1 M173.0 211.8L177.0 218.7 M161.7 220.7L162.5 222.6 M148.2 225.3L148.7 227.2 M134.2 228.1L134.5 230.1 M120.0 226.0L120.0 234.0 M105.8 228.1L105.5 230.1 M91.8 225.3L91.3 227.2 M78.3 220.7L77.5 222.6 M67.0 211.8L63.0 218.7 M53.6 206.5L52.4 208.1 M42.9 197.1L41.5 198.5 M33.5 186.4L31.9 187.6 M28.2 173.0L21.3 177.0 M19.3 161.7L17.4 162.5 M14.7 148.2L12.8 148.7 M11.9 134.2L9.9 134.5 M14.0 120.0L6.0 120.0 M11.9 105.8L9.9 105.5 M14.7 91.8L12.8 91.3 M19.3 78.3L17.4 77.5 M28.2 67.0L21.3 63.0 M33.5 53.6L31.9 52.4 M42.9 42.9L41.5 41.5 M53.6 33.5L52.4 31.9 M67.0 28.2L63.0 21.3 M78.3 19.3L77.5 17.4 M91.8 14.7L91.3 12.8 M105.8 11.9L105.5 9.9 M120.0 14.0L120.0 6.0 M134.2 11.9L134.5 9.9 M148.2 14.7L148.7 12.8 M161.7 19.3L162.5 17.4 M173.0 28.2L177.0 21.3 M186.4 33.5L187.6 31.9 M197.1 42.9L198.5 41.5 M206.5 53.6L208.1 52.4 M211.8 67.0L218.7 63.0 M220.7 78.3L222.6 77.5 M225.3 91.8L227.2 91.3 M228.1 105.8L230.1 105.5" stroke="#B5DBE2" stroke-width=".55" opacity=".34"/></g>
+</svg><div class="nova-core"></div><div class="nova-dot"></div></div><div class="nova-idle-hint" aria-hidden="true">A quiet presence.</div>
+<div class="nova-hud" aria-hidden="true"><span class="nova-wire nova-wire-core"></span><span class="nova-wire nova-wire-memory"></span><span class="nova-wire nova-wire-system"></span>
+<section class="nova-panel nova-panel-core"><div class="nova-panel-head">CORE</div><strong>COHERENT</strong><dl><div><dt>INTEGRITY</dt><dd>100.00 %</dd></div><div><dt>NEURAL FIELD</dt><dd>STABLE</dd></div></dl><small>N–07 / VISUAL SIMULATION</small></section>
+<section class="nova-panel nova-panel-memory"><div class="nova-panel-head">MEMORY</div><strong>CONTEXT LINK</strong><dl><div><dt>LINK</dt><dd>AVAILABLE</dd></div><div><dt>SYNC</dt><dd>LOCAL</dd></div></dl><small>N–07 / VISUAL SIMULATION</small></section>
+<section class="nova-panel nova-panel-system"><div class="nova-panel-head">SYSTEM</div><strong>QUIETLY PRESENT</strong><dl><div><dt>HOST</dt><dd>N–07</dd></div><div><dt>POWER</dt><dd>NOMINAL</dd></div></dl><small>N–07 / VISUAL SIMULATION</small></section></div>
+<div class="nova-ui-caption"><span>INTELLIGENCE, PRESENT.</span><strong aria-label="N.O.V.A.">N<span class="nova-title-punctuation" aria-hidden="true">.</span>O<span class="nova-title-punctuation" aria-hidden="true">.</span>V<span class="nova-title-punctuation" aria-hidden="true">.</span>A<span class="nova-title-punctuation nova-title-period" aria-hidden="true">.</span></strong></div><div class="nova-state-line">CORE ACTIVE <b>/ N–07</b></div></div><button type="button" class="project-media-hit" data-open-sheet tabindex="-1" aria-haspopup="dialog" aria-controls="project-sheet" aria-label="N.O.V.A. の紹介シートを開く"></button></div><div class="project-info"><div class="project-topline"><span class="project-number">PROJECT / 003</span><span class="project-year">VISUAL STUDY</span></div><h3><button type="button" class="project-title-button" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet">N.O.V.A.</button></h3><p>AIの状態や存在感を、光・動き・HUDで表現するインターフェース実験。</p><div class="tag-row"><span>Canvas</span><span>UI / UX</span><span>Motion</span></div><div class="project-links"><button type="button" class="sheet-link" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet">詳細を見る</button><a href="https://mill-miya.github.io/nova-visual-playground/visual-playground/" target="_blank" rel="noopener noreferrer">公開サイトへ ↗</a></div></div><template class="project-sheet-detail"><section class="sheet-detail-section" aria-label="Project concept"><div class="sheet-detail-heading">01 / CONCEPT</div><p class="sheet-purpose">AIの状態や存在感を光・動き・HUDで表現するインターフェース。University AIと連携して動作する。</p></section><section class="sheet-detail-section" aria-label="Key features"><div class="sheet-detail-heading">02 / KEY FEATURES</div><div class="sheet-feature-list"><div class="sheet-feature"><span class="sheet-feature-index">01</span><div><h3>状態表現</h3><p>思考・発話・待機などの状態を視覚化</p></div></div><div class="sheet-feature"><span class="sheet-feature-index">02</span><div><h3>可変インターフェース</h3><p>コアから詳細HUDへ展開</p></div></div><div class="sheet-feature"><span class="sheet-feature-index">03</span><div><h3>アプリ連携</h3><p>University AIと組み合わせて利用可能</p></div></div></div></section><section class="sheet-note" aria-label="Development notes"><div class="sheet-detail-heading">DEVELOPMENT NOTES</div><p>University AIとの連携を実装済み。視覚表現や操作性を継続改善中。</p></section></template></article>
+<article hidden data-series="nova" class="project-card" data-tags="" data-project="10" data-sheet-id="nova-ii"><div class="project-media"><div class="project-art preview-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" role="img" aria-label="共有原本の照合結果が記憶索引と運用ビューに分かれるデータフロー">
+  <rect width="600" height="380" fill="#171d2b"/>
+  <path d="M0 93L600 184V380H0Z" fill="#20233a"/>
+  <text x="45" y="65" font-size="14" fill="#b2add5">SOURCE RECORDS</text>
+  <g fill="#252a45" stroke="#a199d4" stroke-width="1.4">
+    <path d="M52 122H139L153 138V204H52Z"/>
+    <path d="M65 134H152L166 150V216H65Z"/>
+    <path d="M78 146H165L179 162V228H78Z"/>
+  </g>
+  <path d="M99 174H150M99 187H163M99 200H142" stroke="#bdb5de" stroke-width="2"/>
+  <path d="M179 187H284L376 121H454M284 187L376 254H454" fill="none" stroke="#655e88" stroke-width="2"/>
+  <path class="index-flow" pathLength="1" d="M179 187H284L376 121H454M284 187L376 254H454" fill="none" stroke="#c8bafa" stroke-width="3"/>
+  <path d="M284 156L315 187L284 218L253 187Z" fill="#2b2946" stroke="#cfbffd" stroke-width="2"/>
+  <path d="M274 187l8 8 14-16" stroke="#cfbffd" stroke-width="2" fill="none"/>
+  <text x="240" y="246" font-size="12" fill="#c6bfe1">VERIFY</text>
+  <g class="index-result">
+    <rect x="425" y="84" width="134" height="70" rx="6" fill="#c7bcec"/>
+    <text x="442" y="114" font-size="13" fill="#28213d">MEMORY INDEX</text>
+    <path d="M442 131H535" stroke="#685391" stroke-width="3"/>
+    <rect x="425" y="218" width="134" height="70" rx="6" fill="#a5d9db"/>
+    <text x="442" y="248" font-size="13" fill="#223842">OPERATIONS</text>
+    <path d="M442 266H514" stroke="#4e7785" stroke-width="3"/>
+  </g>
+  <text x="45" y="334" font-size="12" fill="#a29bc4">DOCUMENTS · TASKS · HANDOFFS</text>
+</svg><button type="button" data-preview-replay>アニメーションを再生</button></div><button type="button" class="project-media-hit" data-open-sheet tabindex="-1" aria-haspopup="dialog" aria-controls="project-sheet" aria-label="N.O.V.A. Ⅱ の紹介シートを開く"></button></div><div class="project-info"><div class="project-topline"><span class="project-number">PROJECT / 010</span><span class="project-year">AI INTEGRATION</span></div><h3><button type="button" class="project-title-button" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet">N.O.V.A. Ⅱ</button></h3><p>共有資料の変更を追跡し、複数のAIによる作業の引継ぎを支援する統合基盤。</p><div class="tag-row"><span>Python</span><span>JavaScript</span><span>Google Apps Script</span></div><div class="project-links"><button type="button" class="sheet-link" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet">詳細を見る</button></div></div><template class="project-sheet-detail"><section class="sheet-detail-section" aria-label="Project concept"><div class="sheet-detail-heading">01 / CONCEPT</div><p class="sheet-purpose">複数のAIが作業の前提と進捗を確認し、同じ資料を参照して引き継げる環境を作る。</p></section><section class="sheet-detail-section" aria-label="Key features"><div class="sheet-detail-heading">02 / KEY FEATURES</div><div class="sheet-feature-list"><div class="sheet-feature"><span class="sheet-feature-index">01</span><div><h3>資料の索引</h3><p>共有資料の変更を反映した索引を作成する。</p></div></div><div class="sheet-feature"><span class="sheet-feature-index">02</span><div><h3>引継ぎの整理</h3><p>作業記録や進捗をまとめ、引継ぎの確認に使う。</p></div></div></div></section><section class="sheet-note" aria-label="Development notes"><div class="sheet-detail-heading">DEVELOPMENT NOTES</div><p>統合機能を検証中。</p></section></template></article>
+<article hidden data-series="nova" class="project-card" data-tags="" data-project="13" data-sheet-id="ncc"><div class="project-media"><div class="project-art preview-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" role="img" aria-label="架空の任務一覧に照合結果が反映され、確認と草稿が区別される模式図">
+  <rect width="600" height="380" fill="#18242b"/>
+  <rect x="40" y="59" width="520" height="243" rx="8" fill="#1f333b" stroke="#63828b"/>
+  <text x="63" y="91" fill="#a9d3d7" font-size="14">OPERATIONS VIEW</text>
+  <path d="M40 110H560M359 110V301" stroke="#63828b"/>
+  <g font-size="12" fill="#abc2c5">
+    <text x="64" y="139">TASK</text><text x="238" y="139">RECORD</text>
+    <text x="64" y="174">EXAMPLE 01</text><text x="64" y="219">EXAMPLE 02</text><text x="64" y="264">EXAMPLE 03</text>
+  </g>
+  <path d="M63 150H337M63 195H337M63 240H337M63 284H337" stroke="#46636b"/>
+  <path class="ncc-scan" d="M64 154H336" stroke="#95d9d9" stroke-width="2"/>
+  <g class="ncc-result" font-size="12">
+    <text x="238" y="174" fill="#a2e8c8">MATCH</text>
+    <text x="238" y="219" fill="#f9ca98">REVIEW</text>
+    <text x="238" y="264" fill="#a2e8c8">MATCH</text>
+    <rect x="381" y="137" width="157" height="123" rx="5" fill="#2a434b"/>
+    <text x="398" y="167" fill="#c0e1e1">DRAFT ACTION</text>
+    <path d="M398 190H516M398 207H506" stroke="#769898" stroke-width="2"/>
+    <text x="398" y="240" fill="#b5ccc8">PENDING REVIEW</text>
+  </g>
+  <text x="42" y="336" fill="#8cadb3" font-size="12">CONCEPT · SAMPLE RECORDS</text>
+</svg><button type="button" data-preview-replay>アニメーションを再生</button></div><button type="button" class="project-media-hit" data-open-sheet tabindex="-1" aria-haspopup="dialog" aria-controls="project-sheet" aria-label="N.O.V.A. Control Center の紹介シートを開く"></button></div><div class="project-info"><div class="project-topline"><span class="project-number">PROJECT / 013</span><span class="project-year">OPERATIONS VIEW</span></div><h3><button type="button" class="project-title-button" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet">N.O.V.A. Control Center</button></h3><p>複数の作業の進捗や確認事項を一覧する運用ビュー。</p><div class="tag-row"><span>Google Apps Script</span></div><div class="project-links"><button type="button" class="sheet-link" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet">詳細を見る</button></div></div><template class="project-sheet-detail"><section class="sheet-detail-section" aria-label="Project concept"><div class="sheet-detail-heading">01 / CONCEPT</div><p class="sheet-purpose">作業の状態を見渡し、確認が必要な項目を見つけやすくする。</p></section><section class="sheet-detail-section" aria-label="Key features"><div class="sheet-detail-heading">02 / KEY FEATURES</div><div class="sheet-feature-list"><div class="sheet-feature"><span class="sheet-feature-index">01</span><div><h3>進捗の一覧</h3><p>複数の作業の状態を同じ画面で確認する。</p></div></div><div class="sheet-feature"><span class="sheet-feature-index">02</span><div><h3>確認事項の表示</h3><p>記録との照合で追加確認が必要な作業を区別する。</p></div></div></div></section><section class="sheet-note" aria-label="Development notes"><div class="sheet-detail-heading">DEVELOPMENT NOTES</div><p>検証中。図は架空の作業を使った説明用。</p></section></template></article>
+<article hidden data-series="nova" class="project-card" data-tags="web ai engineering" data-project="05" data-sheet-id="web-lens"><div class="project-media"><div class="project-art art-weblens" role="img" aria-label="Webページの文字列を選択すると、Chrome拡張機能N.O.V.A. Lensの解析パネルに数式と数値の解説が表示される概念ビジュアル">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 430" style="display:block;width:100%;height:100%" aria-hidden="true">
+                <rect width="620" height="430" fill="#1B282E"/>
+                <path d="M0 68H620M0 365H620" stroke="#789099" stroke-opacity=".35"/>
+                <g fill="#A9C4C9" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.35">
+                  <text x="33" y="43">05 / BROWSER EXTENSION</text>
+                  <text x="587" y="43" text-anchor="end">N.O.V.A. LENS</text>
+                  <text x="33" y="395">SELECT / ANALYZE</text>
+                  <text x="587" y="395" text-anchor="end">CONTEXTUAL TOOLS</text>
+                </g>
+                <g transform="translate(68 88)">
+                  <rect width="484" height="254" rx="9" fill="#EFF2EE" stroke="#6E8489" stroke-width="1.5"/>
+                  <path d="M9 0H475A9 9 0 0 1 484 9V34H0V9A9 9 0 0 1 9 0Z" fill="#DCE4E1"/>
+                  <circle cx="16" cy="17" r="3.5" fill="#87999A"/><circle cx="30" cy="17" r="3.5" fill="#87999A"/><circle cx="44" cy="17" r="3.5" fill="#87999A"/>
+                  <rect x="85" y="8" width="279" height="19" rx="4" fill="#F8FAF7" stroke="#BDCBC7"/>
+                  <text x="98" y="21" fill="#728286" font-size="9.5" font-family="Arial,sans-serif">scientific-notes.example / study</text>
+                  <path d="M306 34V254" stroke="#BAC9C7" stroke-width="1.2"/>
+                  <g font-family="Arial,sans-serif" fill="#23343B">
+                    <text x="26" y="64" font-size="13.5" font-weight="bold">Electrical engineering</text>
+                    <text x="26" y="93" font-size="10.5" fill="#62777D">Frequency-domain analysis</text>
+                    <path d="M26 108H272M26 117H254M26 126H265" stroke="#B9C8C8" stroke-width="3.4" stroke-linecap="round"/>
+                    <rect x="24" y="143" width="220" height="27" rx="3" fill="#B9E5F1"/>
+                    <text x="35" y="161" font-family="Consolas,monospace" font-size="14" font-weight="bold">ω = 2πf</text>
+                    <path d="M26 190H276M26 201H235M26 212H265M26 223H210" stroke="#BDC9C6" stroke-width="3.5" stroke-linecap="round"/>
+                  </g>
+                  <g font-family="Arial,sans-serif">
+                    <rect x="306" y="34" width="178" height="220" fill="#F7F9F7"/>
+                    <text x="323" y="59" font-size="12.5" font-weight="bold" letter-spacing=".9" fill="#20333A">N.O.V.A. LENS</text>
+                    <circle cx="460" cy="55" r="4" fill="#088FC9"/>
+                    <path d="M323 70H466" stroke="#C8D4D1"/>
+                    <text x="323" y="92" font-size="9" letter-spacing=".8" fill="#6E8285">SELECTED EXPRESSION</text>
+                    <text x="323" y="114" font-family="Consolas,monospace" font-size="15" fill="#162F3D">ω = 2πf</text>
+                    <rect x="323" y="129" width="143" height="25" rx="2" fill="#DDECF0"/>
+                    <text x="332" y="145.5" font-size="10" font-weight="bold" fill="#265467">MATHEMATICS</text>
+                    <text x="323" y="175" font-size="10" fill="#2B4148">Angular frequency</text>
+                    <text x="323" y="192" font-size="9.3" fill="#718186">ω : rad/s</text>
+                    <text x="323" y="207" font-size="9.3" fill="#718186">f : Hz</text>
+                    <path d="M323 221H466" stroke="#CBD6D2"/>
+                    <text x="323" y="240" font-size="9" letter-spacing=".75" fill="#577681">INSPECT · CONVERT</text>
+                  </g>
+                </g>
+              </svg>
+            </div><button type="button" class="project-media-hit" data-open-sheet tabindex="-1" aria-haspopup="dialog" aria-controls="project-sheet" aria-label="N.O.V.A. Lens の紹介シートを開く"></button></div><div class="project-info"><div class="project-topline"><span class="project-number">PROJECT / 005</span><span class="project-year">CHROME EXTENSION</span></div><h3><button type="button" class="project-title-button" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet">N.O.V.A. Lens</button></h3><p>Web上の文字列・数値・数式を、用途別のレンズで解析・変換するChrome拡張機能。現在開発・実機検証中。</p><div class="tag-row"><span>JavaScript</span><span>Chrome Extension</span><span>Analysis</span></div><div class="project-links"><button type="button" class="sheet-link" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet">詳細を見る</button></div></div><template class="project-sheet-detail"><section class="sheet-detail-section" aria-label="Project concept"><div class="sheet-detail-heading">01 / CONCEPT</div><p class="sheet-purpose">Webページで出会った文字列・専門用語・数値・数式を、その場で調べるためのChrome拡張機能。</p></section><section class="sheet-detail-section" aria-label="Key features"><div class="sheet-detail-heading">02 / KEY FEATURES</div><div class="sheet-feature-list"><div class="sheet-feature"><span class="sheet-feature-index">01</span><div><h3>選択範囲の解析</h3><p>選択した内容に応じて、専門分野別のレンズで情報を整理</p></div></div><div class="sheet-feature"><span class="sheet-feature-index">02</span><div><h3>統合解析と形式変換</h3><p>複数の解析結果をまとめ、対応する形式間の変換を補助</p></div></div><div class="sheet-feature"><span class="sheet-feature-index">03</span><div><h3>質問への橋渡し</h3><p>解析内容をもとにChatGPTへ質問するための入力支援を検証中</p></div></div></div></section><section class="sheet-note" aria-label="Development notes"><div class="sheet-detail-heading">DEVELOPMENT NOTES</div><p>開発・実機検証中。利用者の明示的な操作を前提とし、外部サービスへの自動送信は行わない設計。</p></section></template></article>
+<article hidden data-series="nova" class="project-card" data-tags="web engineering" data-project="09" data-sheet-id="nova-link"><div class="project-media"><div class="project-art preview-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" role="img" aria-label="iPhoneの共有シートとWindowsブラウザの間を、URLのカードが往復する模式図">
+  <rect width="600" height="380" fill="#14252d"/>
+  <path d="M0 307H600" stroke="#38515c"/>
+  <ellipse cx="303" cy="292" rx="246" ry="26" fill="#102028"/>
+  <g transform="translate(55 67)">
+    <rect width="123" height="224" rx="22" fill="#101a21" stroke="#6c9dae" stroke-width="2"/>
+    <rect x="9" y="12" width="105" height="200" rx="15" fill="#223a45"/>
+    <path d="M46 20H77" stroke="#7db4c1" stroke-width="3" stroke-linecap="round"/>
+    <rect x="15" y="101" width="93" height="101" rx="11" fill="#d8ebeb"/>
+    <text x="26" y="125" fill="#23444e" font-size="11">SHARE</text>
+    <rect x="24" y="142" width="75" height="32" rx="6" fill="#9ad9dd"/>
+    <text x="36" y="162" fill="#173c46" font-size="12">SEND URL</text>
+  </g>
+  <g transform="translate(414 94)">
+    <rect width="136" height="143" rx="8" fill="#253c47" stroke="#82aebd" stroke-width="2"/>
+    <path d="M0 23H136M68 144V173M44 174H93" stroke="#82aebd" stroke-width="2"/>
+    <circle cx="13" cy="11" r="2" fill="#83e1e6"/>
+    <circle cx="22" cy="11" r="2" fill="#d6b399"/>
+    <rect x="15" y="45" width="106" height="62" rx="5" fill="#142730"/>
+    <text x="27" y="69" fill="#a6dadf" font-size="11">BROWSER</text>
+    <path d="M28 84H102M28 91H78" stroke="#75939d" stroke-width="2"/>
+  </g>
+  <path d="M178 173H414M177 184H414" stroke="#5d8796" stroke-dasharray="6 6"/>
+  <path d="M390 167L398 173L390 179M204 178L196 184L204 190" fill="none" stroke="#8ce6e6" stroke-width="2"/>
+  <g class="link-packet">
+    <rect x="162" y="158" width="42" height="32" rx="5" fill="#a9e9eb"/>
+    <text x="171" y="179" fill="#183743" font-size="13">URL</text>
+  </g>
+  <text x="63" y="333" fill="#9ac0cc" font-size="13">iPHONE</text>
+  <text x="415" y="333" fill="#9ac0cc" font-size="13">WINDOWS</text>
+</svg><button type="button" data-preview-replay>アニメーションを再生</button></div><button type="button" class="project-media-hit" data-open-sheet tabindex="-1" aria-haspopup="dialog" aria-controls="project-sheet" aria-label="N.O.V.A. Link の紹介シートを開く"></button></div><div class="project-info"><div class="project-topline"><span class="project-number">PROJECT / 009</span><span class="project-year">CROSS-DEVICE UTILITY</span></div><h3><button type="button" class="project-title-button" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet">N.O.V.A. Link</button></h3><p>iPhoneとWindowsの間で、閲覧中のURLを双方向に送る個人用ツール。</p><div class="tag-row"><span>Chrome Extension</span><span>iOS Shortcuts</span><span>Firebase</span></div><div class="project-links"><button type="button" class="sheet-link" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet">詳細を見る</button></div></div><template class="project-sheet-detail"><section class="sheet-detail-section" aria-label="Project concept"><div class="sheet-detail-heading">01 / CONCEPT</div><p class="sheet-purpose">端末を切り替えたあとも、閲覧中のページを開けるようにする。</p></section><section class="sheet-detail-section" aria-label="Key features"><div class="sheet-detail-heading">02 / KEY FEATURES</div><div class="sheet-feature-list"><div class="sheet-feature"><span class="sheet-feature-index">01</span><div><h3>iPhoneから送る</h3><p>共有メニューから、閲覧中のURLをWindowsへ渡す。</p></div></div><div class="sheet-feature"><span class="sheet-feature-index">02</span><div><h3>Windowsから送る</h3><p>Chromeのメニューから、閲覧中のURLをiPhoneへ渡す。</p></div></div></div></section><section class="sheet-note" aria-label="Development notes"><div class="sheet-detail-heading">DEVELOPMENT NOTES</div><p>両端末を使った双方向の転送を確認済み。</p></section></template></article>
+<article hidden data-series="nova" class="project-card" data-tags="" data-project="11" data-sheet-id="nova-ime"><div class="project-media"><div class="project-art preview-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" role="img" aria-label="入力中のかなと変換候補を示す説明用の画面図">
+  <rect width="600" height="380" fill="#1d2b29"/>
+  <path d="M0 294L600 215V380H0Z" fill="#243b35"/>
+  <rect x="61" y="62" width="475" height="252" rx="10" fill="#253b38" stroke="#739980" stroke-width="1.5"/>
+  <path d="M62 103H536" stroke="#739980"/>
+  <g fill="#9ec2ab"><circle cx="82" cy="82" r="3"/><circle cx="95" cy="82" r="3"/><circle cx="108" cy="82" r="3"/></g>
+  <text x="431" y="87" fill="#b4d0bb" font-size="13">INPUT STUDY</text>
+  <path d="M94 147H474M94 229H479M94 258H406" stroke="#476657" stroke-width="2"/>
+  <g class="ime-prefix">
+    <text x="94" y="191" font-size="30" fill="#d5edda" style="font-family:sans-serif">にほんご</text>
+    <path d="M96 199H218" stroke="#a1e4af" stroke-width="2"/>
+    <path d="M220 163V195" stroke="#a1e4af" stroke-width="2"/>
+  </g>
+  <g class="ime-reveal">
+    <rect x="94" y="210" width="232" height="83" rx="6" fill="#c0dbc4"/>
+    <rect x="101" y="217" width="218" height="34" rx="4" fill="#89b697"/>
+    <g fill="#19372c" font-size="16" style="font-family:sans-serif">
+      <text x="117" y="240">1　日本語</text><text x="117" y="275">2　にほんご</text>
+    </g>
+  </g>
+  <text x="64" y="347" fill="#a0bdae" font-size="12">CONCEPT · SAMPLE TEXT</text>
+</svg><button type="button" data-preview-replay>アニメーションを再生</button></div><button type="button" class="project-media-hit" data-open-sheet tabindex="-1" aria-haspopup="dialog" aria-controls="project-sheet" aria-label="N.O.V.A. IME の紹介シートを開く"></button></div><div class="project-info"><div class="project-topline"><span class="project-number">PROJECT / 011</span><span class="project-year">INPUT SOFTWARE</span></div><h3><button type="button" class="project-title-button" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet">N.O.V.A. IME</button></h3><p>Windows向けの個人用日本語入力環境。</p><div class="tag-row"><span>Windows</span><span>TSF</span><span>C++</span></div><div class="project-links"><button type="button" class="sheet-link" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet">詳細を見る</button></div></div><template class="project-sheet-detail"><section class="sheet-detail-section" aria-label="Project concept"><div class="sheet-detail-heading">01 / CONCEPT</div><p class="sheet-purpose">Windowsでの日常的な日本語入力を支える環境を作る。</p></section><section class="sheet-detail-section" aria-label="Key features"><div class="sheet-detail-heading">02 / KEY FEATURES</div><div class="sheet-feature-list"><div class="sheet-feature"><span class="sheet-feature-index">01</span><div><h3>日本語入力</h3><p>かな入力と変換候補を扱う構想を、説明用の画面図で示す。</p></div></div></div></section><section class="sheet-note" aria-label="Development notes"><div class="sheet-detail-heading">DEVELOPMENT NOTES</div><p>開発・実機検証中。画面図は説明用。</p></section></template></article>
+<article hidden data-series="nova" class="project-card" data-tags="" data-project="12" data-sheet-id="nova-launcher"><div class="project-media"><div class="project-art preview-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" role="img" aria-label="複数のツールをまとめた入口から一つを選ぶ構想図">
+  <rect width="600" height="380" fill="#29231e"/>
+  <path d="M0 319H600" stroke="#645243"/>
+  <g transform="translate(80 75)">
+    <rect width="440" height="227" rx="12" fill="#342a23" stroke="#9e7960"/>
+    <text x="25" y="35" font-size="14" fill="#e7bc97">TOOL INDEX</text>
+    <path d="M24 54H417" stroke="#805f49"/>
+    <g transform="translate(25 76)" fill="#47352b">
+      <rect width="118" height="105" rx="8"/>
+      <rect x="136" width="118" height="105" rx="8"/>
+      <rect x="272" width="118" height="105" rx="8"/>
+      <rect class="launcher-target" x="136" width="118" height="105" rx="8" fill="#e4b58b"/>
+      <g fill="none" stroke-width="2">
+        <path d="M42 26H75V56H42ZM42 34H75" stroke="#e1ae88"/>
+        <path d="M178 53L209 27M187 27H209V49" stroke="#3b2a20"/>
+        <path d="M315 32H348V55H315ZM321 25H342" stroke="#e1ae88"/>
+      </g>
+      <text x="38" y="82" fill="#e1ae88" font-size="12">WEB</text>
+      <text x="177" y="82" fill="#3b2a20" font-size="12">OPEN</text>
+      <text x="310" y="82" fill="#e1ae88" font-size="12">TOOLS</text>
+      <path class="launcher-cursor" d="M211 49L226 66L219 66L223 74L218 76L214 67L209 72Z" fill="#fff4e5" stroke="#423025"/>
+    </g>
+  </g>
+  <text x="80" y="346" fill="#c49879" font-size="12">CONCEPT · TOOL SELECTION</text>
+</svg><button type="button" data-preview-replay>アニメーションを再生</button></div><button type="button" class="project-media-hit" data-open-sheet tabindex="-1" aria-haspopup="dialog" aria-controls="project-sheet" aria-label="N.O.V.A. Launcher の紹介シートを開く"></button></div><div class="project-info"><div class="project-topline"><span class="project-number">PROJECT / 012</span><span class="project-year">LAUNCHER CONCEPT</span></div><h3><button type="button" class="project-title-button" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet">N.O.V.A. Launcher</button></h3><p>Webサービスやツールへの入口をまとめるランチャーの構想。</p><div class="project-links"><button type="button" class="sheet-link" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet">詳細を見る</button></div></div><template class="project-sheet-detail"><section class="sheet-detail-section" aria-label="Project concept"><div class="sheet-detail-heading">01 / CONCEPT</div><p class="sheet-purpose">よく使うサービスやツールを、一つの入口から選べるようにする。</p></section><section class="sheet-detail-section" aria-label="Key features"><div class="sheet-detail-heading">02 / KEY FEATURES</div><div class="sheet-feature-list"><div class="sheet-feature"><span class="sheet-feature-index">01</span><div><h3>ツールを選ぶ</h3><p>まとめた項目から使いたいツールを選ぶ流れを図解する。</p></div></div></div></section><section class="sheet-note" aria-label="Development notes"><div class="sheet-detail-heading">DEVELOPMENT NOTES</div><p>構想段階。画面図は説明用。</p></section></template></article></div></div></div></dialog>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const overview = document.getElementById('nova-series-sheet');
+  const workSheet = document.getElementById('project-sheet');
+  if (!overview || !workSheet) return;
+
+  const system = matchMedia('(prefers-reduced-motion: reduce)');
+  const allowed = () => {
+    const setting = document.documentElement.dataset.motionChoice;
+    return setting === 'full' || (setting !== 'reduce' && !system.matches);
+  };
+  const cover = document.querySelector('.preview-series-logo');
+  if (cover) {
+    let frame = null;
+    const checkCenter = () => {
+      frame = null;
+      const header = Math.max(0, document.querySelector('.site-header').getBoundingClientRect().bottom);
+      const height = Math.max(0, window.innerHeight - header);
+      const center = header + height / 2;
+      const band = height * .12;
+      const bounds = cover.getBoundingClientRect();
+      const centered = bounds.width > 0 && bounds.top <= center + band && bounds.bottom >= center - band;
+      cover.classList.toggle('is-preview-centered',
+        centered && allowed() && !document.hidden && !document.querySelector('dialog[open]'));
+    };
+    const schedule = () => {
+      if (frame === null) frame = requestAnimationFrame(checkCenter);
+    };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    document.addEventListener('visibilitychange', schedule);
+    system.addEventListener('change', schedule);
+    document.querySelector('#motion-choice')?.addEventListener('change', schedule);
+    document.querySelector('.filters')?.addEventListener('click', schedule);
+    const dialogs = new MutationObserver(schedule);
+    document.querySelectorAll('dialog').forEach(dialog => dialogs.observe(dialog, {
+      attributes: true, attributeFilter: ['open']
+    }));
+    schedule();
+  }
+
+  const sheet = document.querySelector('#sheet-visual');
+  const replay = () => {
+    const art = sheet.querySelector('.preview-art');
+    if (!art) return;
+    art.classList.remove('is-preview-playing');
+    art.getBoundingClientRect();
+    art.classList.add('is-preview-playing');
+  };
+  new MutationObserver(() => { if (allowed()) replay(); }).observe(sheet, {childList: true});
+  const stopIfReduced = () => {
+    if (!allowed()) sheet.querySelector('.preview-art')?.classList.remove('is-preview-playing');
+  };
+  system.addEventListener('change', stopIfReduced);
+  document.querySelector('#motion-choice')?.addEventListener('change', stopIfReduced);
+  sheet.addEventListener('click', event => {
+    // Replay is an explicit action and leaves the saved motion preference unchanged.
+    if (event.target.closest('[data-preview-replay]')) replay();
+  });
+
+  const close = overview.querySelector('[data-close-nova]');
+  const listing = document.getElementById('project-grid');
+  const listingCards = [...listing.querySelectorAll('[data-project]')];
+  const seriesCards = [...overview.querySelectorAll('[data-project]')];
+  const count = document.getElementById('visible-count');
+  const unit = document.getElementById('project-count-unit');
+  let opener;
+  let workOpener;
+  let outsideSeries;
+
+  function syncListing() {
+    seriesCards.forEach(card => { card.hidden = !overview.open; });
+    const visible = listingCards.filter(card => !card.hidden).length;
+    count.textContent = String(visible).padStart(2, '0');
+    unit.textContent = visible === 1 ? 'PROJECT' : 'PROJECTS';
+    listing.classList.toggle('is-single-project', visible === 1);
+  }
+
+  function openSeries(trigger) {
+    if (overview.open || workSheet.open) return;
+    opener = trigger;
+    overview.showModal();
+    syncListing();
+    close.focus();
+  }
+
+  document.querySelectorAll('[data-open-nova]').forEach(button => {
+    button.addEventListener('click', () => openSeries(button));
+  });
+  document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', syncListing));
+  close.addEventListener('click', () => overview.close());
+  overview.addEventListener('click', event => {
+    if (event.target === overview) overview.close();
+  });
+  overview.addEventListener('close', () => {
+    syncListing();
+    workOpener = undefined;
+    opener?.focus({preventScroll: true});
+  });
+  // Restrict the existing project's Next/Prev navigation to the series while
+  // its sheets are open. The series dialog stays open underneath the work.
+  overview.addEventListener('click', event => {
+    const trigger = event.target.closest('[data-open-sheet]');
+    if (!trigger || workSheet.open) return;
+    workOpener = trigger;
+    outsideSeries = new Map(listingCards.map(card => [card, card.hidden]));
+    listingCards.forEach(card => { card.hidden = true; });
+  }, true);
+  const restoreWorkFocus = () => {
+    if (overview.open && !workSheet.open) workOpener?.focus({preventScroll: true});
+  };
+  workSheet.addEventListener('close', () => {
+    if (!outsideSeries) return;
+    outsideSeries.forEach((hidden, card) => { card.hidden = hidden; });
+    outsideSeries = undefined;
+    syncListing();
+    requestAnimationFrame(restoreWorkFocus);
+  });
+  // History restores the fragment's focus after popstate dispatch.
+  window.addEventListener('popstate', () => setTimeout(restoreWorkFocus, 0));
+
+  if (new URLSearchParams(location.search).get('series') === 'nova') {
+    openSeries(listing.querySelector('.project-title-button[data-open-nova]'));
+  } else {
+    syncListing();
+  }
+});
+</script>
 </body>
 </html>
