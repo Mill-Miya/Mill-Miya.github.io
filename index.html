@@ -58,7 +58,39 @@
   background: var(--surface);
   border: 1px solid var(--line);
 }
-.preview-series-logo .nova-mark { width: min(75%, 26rem); }
+.project-card.featured.preview-series-entry {
+  grid-column: 1 / -1;
+  min-width: 0;
+  max-width: 100%;
+}
+.preview-series-entry .project-media,
+.preview-series-entry .project-info { min-width: 0; max-width: 100%; }
+.project-card.featured.preview-series-entry .preview-series-logo {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.preview-series-logo .nova-mark {
+  grid-area: 1 / 1;
+  width: min(86%, 34rem);
+  max-width: 100%;
+  min-width: 0;
+  margin: auto;
+}
+.preview-series-entry .project-title-button { max-width: 100%; overflow-wrap: anywhere; text-align: start; }
+#nova-series-sheet .preview-series-body { min-width: 0; max-width: 100%; overflow-x: hidden; }
+@media (max-width: 820px) {
+  .project-card.featured.preview-series-entry { display: block; }
+  .project-card.featured.preview-series-entry .preview-series-logo { aspect-ratio: 1.45 / 1; }
+}
+@media (max-width: 640px) {
+  .project-card.featured.preview-series-entry .preview-series-logo { aspect-ratio: 1.22 / 1; }
+}
 .preview-series-logo.is-preview-centered .nova-mark {
   animation: nova-cover-enter 1.2s cubic-bezier(.2, .7, .25, 1) both;
 }
@@ -197,7 +229,7 @@
       </div>
 
       <div class="project-grid" id="project-grid">
-        <div class="project-group-label" id="featured-group-label"><span>01 / FEATURED WORK</span><span data-group-count>02 PROJECTS</span></div>
+        <div class="project-group-label" id="featured-group-label"><span>01 / FEATURED WORK</span><span data-group-count>03 PROJECTS</span></div>
         <article class="project-card featured" data-tags="web astronomy" data-project="01" data-sheet-id="sorava"><div class="project-media"><div class="project-art art-sorava" role="img" aria-label="Soravaの縦長スマホ2台。ホストがM42を選ぶと中央のWi-Fiが点滅し、別方向を向いたゲストの星図が同じ観測方向に同期する概念アニメーション">
   <div class="art-cap"><span>01 / ASTRONOMY</span><span>SOFTWARE</span></div>
   <svg class="sorava-sharing-drawing" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 430" fill="none" aria-hidden="true">
@@ -421,6 +453,29 @@
               </g>
             </svg>
           </div><button type="button" class="project-media-hit" data-open-sheet tabindex="-1" aria-haspopup="dialog" aria-controls="project-sheet" aria-label="WallPipe AR の紹介シートを開く"></button></div><div class="project-info"><div class="project-topline"><span class="project-number">PROJECT / 002</span><span class="project-year">AR EXPERIMENT</span></div><h3><button type="button" class="project-title-button" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet">WallPipe AR</button></h3><p>現実空間に仮想配管を配置し、バルブの操作や水流表現を検証するブラウザベースのAR実験。</p><div class="tag-row"><span>JavaScript</span><span>3D / AR</span><span>Interaction</span></div><div class="project-links"><button type="button" class="sheet-link" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet">詳細を見る</button><a href="https://mill-miya.github.io/wallpipe-ar/" target="_blank" rel="noopener noreferrer">公開サイトへ ↗</a></div></div><template class="project-sheet-detail"><section class="sheet-detail-section" aria-label="Project concept"><div class="sheet-detail-heading">01 / CONCEPT</div><p class="sheet-purpose">現実空間に仮想配管を重ね、手をかざしてバルブを操作する体験ができるARアプリ。</p></section><section class="sheet-detail-section" aria-label="Key features"><div class="sheet-detail-heading">02 / KEY FEATURES</div><div class="sheet-feature-list"><div class="sheet-feature"><span class="sheet-feature-index">01</span><div><h3>手による操作</h3><p>手をかざす・動かすことでバルブを操作</p></div></div><div class="sheet-feature"><span class="sheet-feature-index">02</span><div><h3>水流の可視化</h3><p>バルブの開度に応じて流れが変化</p></div></div><div class="sheet-feature"><span class="sheet-feature-index">03</span><div><h3>配管生成</h3><p>給水・空調・工場設備の配管を自動生成</p></div></div></div></section><section class="sheet-note" aria-label="Development notes"><div class="sheet-detail-heading">DEVELOPMENT NOTES</div><p>試作・検証中。実際の配管を検出するものではない。</p></section></template></article>
+        <article class="project-card featured preview-series-entry" data-project="14" data-tags="web ai"><div class="project-media"><div class="project-art preview-series-logo"><span class="nova-mark nova-mark-light" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-13 10 205.25 84">
+  <g stroke="#171717" stroke-width="1.3" stroke-linejoin="miter" fill="none">
+    <path d="M5 74V30L35 74V30"/>
+    <circle cx="42.25" cy="72.25" r="1.75" fill="#171717" stroke="none"/>
+    <circle cx="64" cy="52" r="22" stroke="#70CFFF"/>
+    <circle cx="86.25" cy="72.25" r="1.75" fill="#F29D50" stroke="none"/>
+    <path d="M93 30.007071L110.5 72.539071L128 30.007071"/>
+    <circle cx="130.25" cy="72.25" r="1.75" fill="#171717" stroke="none"/>
+    <path d="M134.75 74L152.25 31.468L169.75 74"/>
+    <circle cx="174.25" cy="72.25" r="1.75" fill="#171717" stroke="none"/>
+  </g>
+</svg></span><span class="nova-mark nova-mark-dark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-13 10 205.25 84">
+  <g stroke="#F5F5F5" stroke-width="1.3" stroke-linejoin="miter" fill="none">
+    <path d="M5 74V30L35 74V30"/>
+    <circle cx="42.25" cy="72.25" r="1.75" fill="#F5F5F5" stroke="none"/>
+    <circle cx="64" cy="52" r="22" stroke="#70CFFF"/>
+    <circle cx="86.25" cy="72.25" r="1.75" fill="#F29D50" stroke="none"/>
+    <path d="M93 30.007071L110.5 72.539071L128 30.007071"/>
+    <circle cx="130.25" cy="72.25" r="1.75" fill="#F5F5F5" stroke="none"/>
+    <path d="M134.75 74L152.25 31.468L169.75 74"/>
+    <circle cx="174.25" cy="72.25" r="1.75" fill="#F5F5F5" stroke="none"/>
+  </g>
+</svg></span></div><button type="button" class="project-media-hit" data-open-nova aria-haspopup="dialog" aria-controls="nova-series-sheet" tabindex="-1" aria-label="N.O.V.A. SERIESの紹介シートを開く"></button></div><div class="project-info"><h3><button type="button" class="project-title-button" data-open-nova aria-haspopup="dialog" aria-controls="nova-series-sheet">N.O.V.A. SERIES</button></h3><p>N.O.V.A.本体と派生作品の一覧。</p><div class="project-links"><button type="button" class="sheet-link" data-open-nova aria-haspopup="dialog" aria-controls="nova-series-sheet">シリーズを見る</button></div></div></article>
         <div class="project-group-label" id="archive-group-label"><span>02 / PROJECT ARCHIVE</span><span data-group-count>10 PROJECTS</span></div>
         <article class="project-card" data-tags="ai engineering" data-project="04" data-sheet-id="university-ai"><div class="project-media"><div class="project-art art-university" role="img" aria-label="University AIのWindows常駐アプリを模したデモ。トレイメニューから今日の予定を開き、未完了課題へ切り替え、課題期限の通知が現れる"><svg class="engineering-frame" viewBox="0 0 620 430" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M0 68H620M0 365H620" stroke="#82949A" stroke-opacity=".46"/><g fill="#55676C" font-size="10" font-family="Arial, sans-serif" letter-spacing="1.45" opacity=".9"><text x="33" y="43">04 / DESKTOP SOFTWARE</text><text x="587" y="43" text-anchor="end">UNIVERSITY AI</text><text x="33" y="395">LOCAL / SQLITE</text><text x="587" y="395" text-anchor="end">SCHEDULE / TASKS</text></g></svg>
 <div class="up-desktop" aria-hidden="true">
@@ -448,29 +503,7 @@
         <article class="project-card" data-tags="web" data-project="06" id="lock-preview-a"><div class="project-media project-media--locked" aria-label="紹介プレビュー非公開"><div class="project-art art-assignment" role="img" aria-label="課題チェックリストをモチーフにしたAssignment Checkerのイメージビジュアル"><div class="art-cap"><span>06 / PRODUCTIVITY</span><span>WEB PWA</span></div><div class="check-panel" aria-hidden="true"><div class="check-top">課題一覧 <span>WEEK 46</span></div><div class="check-item"><span class="check-box checked">✓</span>電気電子工学実験<span class="check-label">DONE</span></div><div class="check-item"><span class="check-box"></span>数値解析法<span class="check-label muted">TODO</span></div><div class="check-item"><span class="check-box checked">✓</span>情報セキュリティ<span class="check-label">DONE</span></div></div><div class="art-bottom"><span>ASSIGNMENT CHECKER</span><span>OFFLINE PWA</span></div></div><div class="project-lock-veil" aria-hidden="true"><div class="project-lock-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>PRIVATE PROJECT</span></div></div></div><div class="project-info"><div class="project-topline"><span class="project-number">PROJECT / 006</span><span class="project-year">PWA</span></div><h3>Assignment Checker</h3><p>授業ごとの課題を「未・済」で素早く確認。端末内に記録を保存する軽量PWA。</p><div class="tag-row"><span>HTML / CSS</span><span>JavaScript</span><span>PWA</span></div><div class="project-links"><span class="project-locked-note">PRIVATE PREVIEW</span></div></div></article>
         <article class="project-card" data-tags="web" data-project="07" id="lock-preview-b"><div class="project-media project-media--locked" aria-label="紹介プレビュー非公開"><div class="project-art art-messe" role="img" aria-label="イベント出展企業一覧をモチーフにした諏訪圏工業メッセ見学記録のイメージビジュアル"><div class="art-cap"><span>07 / FIELD TOOL</span><span>EXHIBITION</span></div><div class="messe-panel" aria-hidden="true"><div class="messe-top">EXHIBITOR INDEX <span>2026</span></div><div class="messe-cols"><div class="messe-list"><div><i>01</i>SEARCH</div><div><i>02</i>PLAN</div><div><i>03</i>RECORD</div></div><div class="messe-map"><span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span><span>D1</span><span>D2</span><span>E1</span></div></div></div><div class="art-bottom"><span>EVENT / FIELD NOTES</span><span>INDEPENDENT APP</span></div></div><div class="project-lock-veil" aria-hidden="true"><div class="project-lock-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>PRIVATE PROJECT</span></div></div></div><div class="project-info"><div class="project-topline"><span class="project-number">PROJECT / 007</span><span class="project-year">FIELD WEB APP</span></div><h3>Suwa Messe 2026</h3><p>出展企業検索、訪問記録、ブース案内をひとつにした、展示会向けの個人制作ツール。</p><div class="tag-row"><span>JavaScript</span><span>Local Storage</span><span>UX</span></div><div class="project-links"><span class="project-locked-note">PRIVATE PREVIEW</span></div></div></article>
         
-        <article class="project-card preview-series-entry" data-project="14" data-tags="web ai"><div class="project-media"><div class="project-art preview-series-logo"><span class="nova-mark nova-mark-light" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-13 10 205.25 84">
-  <g stroke="#171717" stroke-width="1.3" stroke-linejoin="miter" fill="none">
-    <path d="M5 74V30L35 74V30"/>
-    <circle cx="42.25" cy="72.25" r="1.75" fill="#171717" stroke="none"/>
-    <circle cx="64" cy="52" r="22" stroke="#70CFFF"/>
-    <circle cx="86.25" cy="72.25" r="1.75" fill="#F29D50" stroke="none"/>
-    <path d="M93 30.007071L110.5 72.539071L128 30.007071"/>
-    <circle cx="130.25" cy="72.25" r="1.75" fill="#171717" stroke="none"/>
-    <path d="M134.75 74L152.25 31.468L169.75 74"/>
-    <circle cx="174.25" cy="72.25" r="1.75" fill="#171717" stroke="none"/>
-  </g>
-</svg></span><span class="nova-mark nova-mark-dark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-13 10 205.25 84">
-  <g stroke="#F5F5F5" stroke-width="1.3" stroke-linejoin="miter" fill="none">
-    <path d="M5 74V30L35 74V30"/>
-    <circle cx="42.25" cy="72.25" r="1.75" fill="#F5F5F5" stroke="none"/>
-    <circle cx="64" cy="52" r="22" stroke="#70CFFF"/>
-    <circle cx="86.25" cy="72.25" r="1.75" fill="#F29D50" stroke="none"/>
-    <path d="M93 30.007071L110.5 72.539071L128 30.007071"/>
-    <circle cx="130.25" cy="72.25" r="1.75" fill="#F5F5F5" stroke="none"/>
-    <path d="M134.75 74L152.25 31.468L169.75 74"/>
-    <circle cx="174.25" cy="72.25" r="1.75" fill="#F5F5F5" stroke="none"/>
-  </g>
-</svg></span></div><button type="button" class="project-media-hit" data-open-nova aria-haspopup="dialog" aria-controls="nova-series-sheet" tabindex="-1" aria-label="N.O.V.A. SERIESの紹介シートを開く"></button></div><div class="project-info"><h3><button type="button" class="project-title-button" data-open-nova aria-haspopup="dialog" aria-controls="nova-series-sheet">N.O.V.A. SERIES</button></h3><p>N.O.V.A.本体と派生作品の一覧。</p><div class="project-links"><button type="button" class="sheet-link" data-open-nova aria-haspopup="dialog" aria-controls="nova-series-sheet">シリーズを見る</button></div></div></article>
+        
         
         
         
@@ -1005,6 +1038,13 @@
   <text x="80" y="346" fill="#c49879" font-size="12">CONCEPT · TOOL SELECTION</text>
 </svg><button type="button" data-preview-replay>アニメーションを再生</button></div><button type="button" class="project-media-hit" data-open-sheet tabindex="-1" aria-haspopup="dialog" aria-controls="project-sheet" aria-label="N.O.V.A. Launcher の紹介シートを開く"></button></div><div class="project-info"><div class="project-topline"><span class="project-number">PROJECT / 012</span><span class="project-year">LAUNCHER CONCEPT</span></div><h3><button type="button" class="project-title-button" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet">N.O.V.A. Launcher</button></h3><p>Webサービスやツールへの入口をまとめるランチャーの構想。</p><div class="project-links"><button type="button" class="sheet-link" data-open-sheet aria-haspopup="dialog" aria-controls="project-sheet">詳細を見る</button></div></div><template class="project-sheet-detail"><section class="sheet-detail-section" aria-label="Project concept"><div class="sheet-detail-heading">01 / CONCEPT</div><p class="sheet-purpose">よく使うサービスやツールを、一つの入口から選べるようにする。</p></section><section class="sheet-detail-section" aria-label="Key features"><div class="sheet-detail-heading">02 / KEY FEATURES</div><div class="sheet-feature-list"><div class="sheet-feature"><span class="sheet-feature-index">01</span><div><h3>ツールを選ぶ</h3><p>まとめた項目から使いたいツールを選ぶ流れを図解する。</p></div></div></div></section><section class="sheet-note" aria-label="Development notes"><div class="sheet-detail-heading">DEVELOPMENT NOTES</div><p>構想段階。画面図は説明用。</p></section></template></article></div></div></div></dialog>
 <script>
+// On a refresh inside a nested project, place the overview underneath it
+// before the deferred main.js restores the individual work sheet.
+if (history.state?.millMiyaNovaSeries === true &&
+    history.state?.millMiyaOverlay?.kind === 'project') {
+  const initialOverview = document.getElementById('nova-series-sheet');
+  if (initialOverview && !initialOverview.open) initialOverview.showModal();
+}
 document.addEventListener("DOMContentLoaded", () => {
   const overview = document.getElementById('nova-series-sheet');
   const workSheet = document.getElementById('project-sheet');
@@ -1082,12 +1122,38 @@ document.addEventListener("DOMContentLoaded", () => {
     listing.classList.toggle('is-single-project', visible === 1);
   }
 
-  function openSeries(trigger) {
+  const entryButton = listing.querySelector('.project-title-button[data-open-nova]');
+  const isSeriesState = state => state?.millMiyaOverlay?.kind === 'nova-series' ||
+    (state?.millMiyaNovaSeries === true && state?.millMiyaOverlay?.kind === 'project');
+
+  function isolateSeries() {
+    if (outsideSeries) return;
+    outsideSeries = new Map(listingCards.map(card => [card, card.hidden]));
+    listingCards.forEach(card => { card.hidden = true; });
+  }
+  function restoreListing() {
+    if (!outsideSeries) return;
+    outsideSeries.forEach((hidden, card) => { card.hidden = hidden; });
+    outsideSeries = undefined;
+  }
+
+  function openSeries(trigger, fromHistory = false) {
     if (overview.open || workSheet.open) return;
-    opener = trigger;
+    opener = trigger || entryButton;
+    if (!fromHistory) {
+      try {
+        history.pushState({
+          ...history.state,
+          millMiyaNovaSeries: true,
+          millMiyaOverlay: { kind: 'nova-series' }
+        }, '', location.href);
+      } catch (error) {
+        console.warn('NOVA series history is unavailable', error);
+      }
+    }
     overview.showModal();
     syncListing();
-    close.focus();
+    close.focus({preventScroll: true});
   }
 
   document.querySelectorAll('[data-open-nova]').forEach(button => {
@@ -1099,34 +1165,64 @@ document.addEventListener("DOMContentLoaded", () => {
     if (event.target === overview) overview.close();
   });
   overview.addEventListener('close', () => {
+    if (overview.open) return;
+    restoreListing();
     syncListing();
     workOpener = undefined;
     opener?.focus({preventScroll: true});
+    // X, Escape and backdrop consume the same history entry as Back.
+    // A popstate-driven close has already left that entry.
+    if (history.state?.millMiyaOverlay?.kind === 'nova-series') history.back();
   });
-  // Restrict the existing project's Next/Prev navigation to the series while
-  // its sheets are open. The series dialog stays open underneath the work.
+
   overview.addEventListener('click', event => {
     const trigger = event.target.closest('[data-open-sheet]');
     if (!trigger || workSheet.open) return;
     workOpener = trigger;
-    outsideSeries = new Map(listingCards.map(card => [card, card.hidden]));
-    listingCards.forEach(card => { card.hidden = true; });
+    isolateSeries();
   }, true);
   const restoreWorkFocus = () => {
     if (overview.open && !workSheet.open) workOpener?.focus({preventScroll: true});
   };
   workSheet.addEventListener('close', () => {
     if (!outsideSeries) return;
-    outsideSeries.forEach((hidden, card) => { card.hidden = hidden; });
-    outsideSeries = undefined;
+    restoreListing();
     syncListing();
     requestAnimationFrame(restoreWorkFocus);
   });
-  // History restores the fragment's focus after popstate dispatch.
-  window.addEventListener('popstate', () => setTimeout(restoreWorkFocus, 0));
 
-  if (new URLSearchParams(location.search).get('series') === 'nova') {
-    openSeries(listing.querySelector('.project-title-button[data-open-nova]'));
+  // Capture runs before main.js's ordinary popstate handler, so the correct
+  // series cards are eligible when it opens a nested project on Forward.
+  window.addEventListener('popstate', event => {
+    if (isSeriesState(event.state)) {
+      if (!overview.open && !workSheet.open) openSeries(entryButton, true);
+      if (event.state?.millMiyaOverlay?.kind === 'project') {
+        syncListing();
+        isolateSeries();
+      } else {
+        restoreListing();
+        syncListing();
+      }
+    } else {
+      restoreListing();
+      if (overview.open) overview.close();
+      syncListing();
+    }
+    setTimeout(restoreWorkFocus, 0);
+  }, true);
+
+  if (isSeriesState(history.state)) {
+    opener = entryButton;
+    if (overview.open && history.state?.millMiyaOverlay?.kind === 'project') {
+      syncListing();
+      isolateSeries();
+      // Reconcile the restored sheet's navigation with the isolated series.
+      window.dispatchEvent(new PopStateEvent('popstate', {state: history.state}));
+    } else {
+      openSeries(entryButton, true);
+    }
+  } else if (new URLSearchParams(location.search).get('series') === 'nova') {
+    openSeries(entryButton);
   } else {
     syncListing();
   }
